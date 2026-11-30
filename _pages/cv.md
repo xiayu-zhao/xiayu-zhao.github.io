@@ -15,7 +15,7 @@ redirect_from:
 
 ## Research Interests
 
-Construction robotics; aerial–ground multi-robot systems (UAV–UGV, hexapod, and soft pneumatic platforms) for contact-based infrastructure inspection; visual–tactile–spatial multimodal sensing; adaptive robotic control and reinforcement learning; LLM-driven robot navigation and human–robot collaboration; computer vision for defect inspection.
+Autonomous infrastructure inspection through aerial–ground robotics, adaptive control, soft robotic mechanisms, multimodal perception, and AI-enabled robotic autonomy.
 
 ## Education
 
@@ -24,17 +24,17 @@ Construction robotics; aerial–ground multi-robot systems (UAV–UGV, hexapod, 
   * Dissertation: *Endowing Aerial Robots with Ground Mobility and Multimodal Perception for Autonomous Roof Inspection in Construction*
 
 * **Master of Computer Science**, Siebel School of Computing and Data Science, University of Illinois Urbana-Champaign
-  * 2025 - 2027
+  * 2025 - Expected 2027
   * Focus: Vision, Graphics, Interaction, and Robotics
   * GPA: 4.00/4.00 (Fall 2025 - present)
   * Coursework: Robotics (introduction to robotics, mobile robotics, deep learning for robotic manipulation, advanced computational robotics, construction robotics); AI and machine learning (artificial intelligence, deep learning, reinforcement learning, advanced NLP, LLM reasoning for engineering, security and privacy in ML); software and systems (software engineering, information retrieval, game development).
 
-* **Master's Degree**, Tsinghua University
+* **Master of Architecture (M.Arch.)**, Tsinghua University
   * 2019 - 2021 · Grade: 3.97/4.00
   * Teaching Assistant | Robotic Digital Fabrication in Construction
   * Research Assistant | 3D Concrete Printing, Project Management and Lab Organization, Computational Design, Algorithm Optimization, Machine Learning, Data Visualization
 
-* **Bachelor's Degree**, Tianjin University
+* **Bachelor of Architecture (B.Arch.)**, Tianjin University
   * 2019 · Grade: 3.92/4.00
   * China National Scholarship ×3 (top 1%, awarded in 2015, 2016, and 2018)
   * University Outstanding Student Award (top 0.1%)
@@ -44,10 +44,12 @@ Construction robotics; aerial–ground multi-robot systems (UAV–UGV, hexapod, 
 
 * **Graduate Student Research Assistant**, University of Illinois Urbana-Champaign, Urbana, IL, U.S.
   * Spring 2024 - present · [Robotic, Automation, and Intelligent Sensing (RAISe) Lab](https://raiselab.cee.illinois.edu/) · Supervisor: Professor Houtan Jebelli
-  * Build aerial–ground multi-robot systems (UAV–UGV, UAV-deployable hexapod modules, soft pneumatic landing and gripping platforms) for contact-based roof and infrastructure inspection.
-  * Develop visual–tactile–spatial multimodal sensing and real-time computer-vision defect segmentation for robotic inspection.
-  * Design slope-adaptive, hazard-aware kinematic/dynamic control and deep-reinforcement-learning navigation for unstructured construction terrain.
-  * Create LLM-driven, open-vocabulary robot navigation (value maps, hierarchical scene graphs) for human–robot collaboration on construction sites.
+  * **NSF Award No. ECCS-2525503**, *Endowing Aerial Robots with Ground Mobility and Multimodal Perception for Autonomous Roof Inspection*: first author of 5 NSF-supported papers (the soft pneumatic UAV platform, the SaHa hexapod, the tactile UAV gripper, the pneumatic landing gear, and open-vocabulary navigation).
+  * **Real-time roof-defect perception:** RRD-SegNet, a mobile-efficient segmentation network that outperformed state-of-the-art models with 85.2% precision and 76.8% recall (mAP50 74.1%) on a six-class, 1,350-image dataset; F1 = 0.720–0.945 in physical field tests at 1.62 ms/frame.
+  * **Slope-adaptive legged inspection:** SaHa hexapod with Bézier-curve gait, fuzzy-logic slope adaptation, and infrared edge detection. *Simulation:* roof pitches up to 6/12 (26.6°) with >90% hazard detection. *Physical trials* on a 4/12 (18.4°) shingled roof mock-up: 33%/39% lower pitch/roll variation than a baseline gait and edge avoidance from all 8 approach directions. Won ASCE 2025 First Place.
+  * **Soft aerial contact sensing:** soft pneumatic UAV landing and perception platform with modular 4/6/8-leg architectures and visual–tactile–spatial fusion. *Simulation:* stable contact on slopes up to 30° (rigid baseline failed), 95.3% contact-detection and 89.8% stable-contact accuracy; a physical soft-leg prototype matched simulated bending in benchtop tests. *Physical drop tests* of the earlier landing gear: 68% lower impact force and 15 kPa peak pressure versus rigid gear.
+  * **Language-guided navigation:** LLM-driven, open-vocabulary robot navigation with value-map composition and hierarchical scene graphs for construction sites.
+  * Led the design, fabrication, and experimental validation of these robots; inventor on 4 U.S. provisional patent applications; collaborations with UIUC ECE (Prof. K. Driggs-Campbell) and Syracuse University (Dr. Y. Liu).
 
 * **Research Assistant**, DAIC (Digital Architecture and Robotic Construction) Lab, Tsinghua University
   * Jul. 2021 - Apr. 2023 · Supervisor: Professor Weiguo Xu
@@ -55,6 +57,10 @@ Construction robotics; aerial–ground multi-robot systems (UAV–UGV, hexapod, 
   * Built robotic construction plug-ins for 3D printing, metal and wood cutting, and wall painting.
 
 ## Teaching and Mentoring
+
+* **Undergraduate Research Mentor**, RAISe Lab, University of Illinois Urbana-Champaign
+
+* **Teaching Assistant**, Robotics Seminar, Department of Civil and Environmental Engineering, University of Illinois Urbana-Champaign
 
 * **Teaching Assistant**, Robotic Construction Research Series, Robotic Construction Group, Tsinghua University
   * Sep. 2022 - Apr. 2023 · Supervisor: Professor Weiguo Xu
@@ -107,24 +113,24 @@ Construction robotics; aerial–ground multi-robot systems (UAV–UGV, hexapod, 
   * 2020
   * Project Leaders: Weiguo Xu, Yuan Gao, Chenwei Sun | Wujiazhuang, Hebei, China
 
-## Patent & Software Copyright
+## Intellectual Property and Research Software
 
-*All applications are actively processed by the University of Illinois Office of Technology Management (OTM) for United States Provisional Application.*
+*All four technologies have been filed as U.S. provisional patent applications through the University of Illinois Office of Technology Management (OTM). The three software copyrights have been submitted and are not yet registered.*
 
-### Patent Applications
+### U.S. Provisional Patent Applications (Filed)
 1. BEAM (Bidirectional Environment Abstraction for Multi-Robot): A Method and System for Robotic Navigation in Construction Environments
 2. Modular Bi-Directionally Bendable Soft Pneumatic Multi-Leg UAV Landing and Perception Platform for Contact-Based Infrastructure Inspection
 3. Soft Pneumatic UAV Landing and Perception Platform with Visual-Tactile-Spatial Multimodal Sensing for Contact-Based Infrastructure Inspection
 4. UAV-Deployable Soft-Rigid Hexapod Ground Module with Auto-Spinning Locking Undercarriage and Flippable Multimodal Inspection Arm for Non-Destructive Inspection and Multimodal Data Collection on Fragile Infrastructure
 
-### Software Copyright Applications
+### Software Copyrights (Submitted)
 1. BEAM (Bidirectional Environment Abstraction for Multi-Robot): A Software Framework for Robotic Navigation in Construction Environments
 2. SaHa: Slope-Adaptive and Hazard-Aware Robotic Control Software for Hexapod Roof Inspection
 3. A UAV-Deployable Soft-Rigid Hexapod Ground Module for Multimodal Visual-Tactile-Spatial Data Collection on Fragile Infrastructure
 
 ## Publications
 
-*Updated from Google Scholar, September 2026.*
+*23 peer-reviewed papers, all published (4 journal articles, 19 conference papers), plus 2 book chapters and 1 preprint; 14 first-author. Checked against Google Scholar and the published papers, November 2026.*
 
 <ul class="cv-publications">
 {% for post in site.publications reversed %}{% include archive-single-cv.html %}{% endfor %}
@@ -135,7 +141,7 @@ Full publication profile: [Google Scholar](https://scholar.google.com/citations?
 ## Awards and Honors
 
 ### Academic Awards
-* **Olympiad Medalist** -- All Engineering Field, 2025 Olympiad in Engineering Science (2025)
+* **Gold Medal** -- 2025 Olympiad in Engineering Science (2025)
   * Held at the University of Stavanger, Norway
   * Submission: *Autonomous Drone-based System for Precision, Non-contact Surface Finishing in Construction*
   * Team: Tianyu Ren, Xiayu Zhao, Houtan Jebelli
@@ -143,7 +149,7 @@ Full publication profile: [Google Scholar](https://scholar.google.com/citations?
   * 2025 ASCE Computing Conference, New Orleans, hosted by the ASCE Computing Division
   * Submission: *Module-enhanced Slope-Adaptive and Hazard-Aware Hexapod Robotic System for Safe Roof Inspection*
   * Team: Xiayu Zhao, Houtan Jebelli
-* **Journal Cover Feature** -- *Computer-Aided Civil and Infrastructure Engineering* (2025)
+* **Featured Journal Cover** -- *Computer-Aided Civil and Infrastructure Engineering*, Volume 40, Issue 23 (2025)
   * Paper: *A Computational Method for Real-time Roof Defect Segmentation in Robotic Inspection*
 * Outstanding Graduate Award (2019)
 * Outstanding Graduation Design Award (2019)
@@ -157,8 +163,8 @@ Full publication profile: [Google Scholar](https://scholar.google.com/citations?
   * Sponsor: The Chartered Institute of Building (CIOB)
 
 ### Academic Scholarships
-* University Graduate Fellowship, Pennsylvania State University (2023)
-* College of Engineering Scholarship, College of Engineering, PSU (2023)
+* University Graduate Fellowship, Pennsylvania State University (2023; awarded, not accepted)
+* College of Engineering Scholarship, College of Engineering, PSU (2023; awarded, not accepted)
 * China National Scholarship (1/101) (2018)
 * China National Scholarship (1/97) (2016)
 * China National Scholarship (1/94) (2015)
@@ -183,7 +189,7 @@ Full publication profile: [Google Scholar](https://scholar.google.com/citations?
 * ASCE International Conference on Computing in Civil Engineering (i3CE 2026)
 * 42nd International Symposium on Automation and Robotics in Construction (ISARC 2025)
 * 43rd International Symposium on Automation and Robotics in Construction (ISARC 2026)
-* 44th International Symposium on Automation and Robotics in Construction (ISARC 2027)
+* 44th International Symposium on Automation and Robotics in Construction (ISARC 2027) (invited, in progress)
 * 12th International Conference on Industrial Ecology (ISIE 2025)
 * ASCE CI & CRC 2026 Joint Conference
 * 2026 IEEE International Conference on Intelligence and Safety for Robotics / Safety of Industrial Automated Systems (ISR-SIAS 2026)

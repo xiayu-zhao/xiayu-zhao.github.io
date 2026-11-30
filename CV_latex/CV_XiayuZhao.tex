@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 
 % Packages
-\usepackage[margin=0.7in]{geometry}
+\usepackage[margin=0.5in]{geometry}
 \usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage{hyperref}
@@ -9,6 +9,7 @@
 \usepackage{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{parskip}
+\linespread{0.97}
 
 % Colors
 \definecolor{linkblue}{HTML}{144A86}
@@ -24,7 +25,7 @@
 
 % Section formatting
 \titleformat{\section}{\large\bfseries\scshape}{}{0em}{}[\titlerule]
-\titlespacing*{\section}{0pt}{9pt}{5pt}
+\titlespacing*{\section}{0pt}{8pt}{4pt}
 
 % Subsection formatting
 \titleformat{\subsection}[runin]{\bfseries}{}{0em}{}
@@ -54,7 +55,7 @@
 %---------- RESEARCH INTERESTS ----------
 \section{Research Interests}
 
-Construction robotics; aerial--ground multi-robot systems (UAV--UGV, hexapod, and soft pneumatic platforms) for contact-based infrastructure inspection; visual--tactile--spatial multimodal sensing; adaptive robotic control and reinforcement learning; LLM-driven robot navigation and human--robot collaboration; computer vision for defect inspection.
+Autonomous infrastructure inspection through aerial--ground robotics, adaptive control, soft robotic mechanisms, multimodal perception, and AI-enabled robotic autonomy.
 
 %---------- EDUCATION ----------
 \section{Education}
@@ -66,21 +67,21 @@ Construction robotics; aerial--ground multi-robot systems (UAV--UGV, hexapod, an
     \item Dissertation Title: \entrydetail{Endowing Aerial Robots with Ground Mobility and Multimodal Perception for Autonomous Roof Inspection in Construction}
 \end{itemize}
 
-\entrytitle{Master of Computer Science}, \entrydetail{Siebel School of Computing and Data Science, University of Illinois Urbana-Champaign} \hfill 2025 -- 2027 \\[-1.5em]
+\entrytitle{Master of Computer Science}, \entrydetail{Siebel School of Computing and Data Science, University of Illinois Urbana-Champaign} \hfill 2025 -- Expected 2027 \\[-1.5em]
 \begin{itemize}[nosep, leftmargin=1.5em]
     \item Research fields: Vision, Graphics, Interaction, and Robotics.
     \item GPA: 4.00/4.00 (Fall 2025 -- present)
     \item Coursework: Robotics (introduction to robotics, mobile robotics, deep learning for robotic manipulation, advanced computational robotics, construction robotics); AI and machine learning (artificial intelligence, deep learning, reinforcement learning, advanced NLP, LLM reasoning for engineering, security and privacy in ML); software and systems (software engineering, information retrieval, game development).
 \end{itemize}
 
-\entrytitle{Master's Degree}, \entrydetail{Tsinghua University} \hfill 2019 -- 2021 \\[-1.5em]
+\entrytitle{Master of Architecture (M.Arch.)}, \entrydetail{Tsinghua University} \hfill 2019 -- 2021 \\[-1.5em]
 \begin{itemize}[nosep, leftmargin=1.5em]
     \item Grade: 3.97/4.00
     \item Teaching Assistant \,|\, Robotic Digital Fabrication in Construction
     \item Research Assistant \,|\, 3D Concrete Printing, Project Management and Lab Organization, Computational Design, Algorithm Optimization, Machine Learning, Data Visualization
 \end{itemize}
 
-\entrytitle{Bachelor's Degree}, \entrydetail{Tianjin University} \hfill 2019 \\[-1.5em]
+\entrytitle{Bachelor of Architecture (B.Arch.)}, \entrydetail{Tianjin University} \hfill 2019 \\[-1.5em]
 \begin{itemize}[nosep, leftmargin=1.5em]
     \item Grade: 3.92/4.00
     \item China National Scholarship $\times$3 (top 1\%, awarded in 2015, 2016, and 2018)
@@ -94,10 +95,12 @@ Construction robotics; aerial--ground multi-robot systems (UAV--UGV, hexapod, an
 \entrytitle{Graduate Student Research Assistant}, \entrydetail{University of Illinois Urbana-Champaign, Urbana, IL, U.S.} \hfill Spring 2024 -- present \\
 \href{https://raiselab.cee.illinois.edu/}{Robotic, Automation, and Intelligent Sensing (RAISe) Lab} \,|\, Supervisor: Professor Houtan Jebelli
 \begin{itemize}[nosep, leftmargin=1.5em]
-    \item Build aerial--ground multi-robot systems (UAV--UGV, UAV-deployable hexapod modules, soft pneumatic landing and gripping platforms) for contact-based roof and infrastructure inspection.
-    \item Develop visual--tactile--spatial multimodal sensing and real-time computer-vision defect segmentation for robotic inspection.
-    \item Design slope-adaptive, hazard-aware kinematic/dynamic control and deep-reinforcement-learning navigation for unstructured construction terrain.
-    \item Create LLM-driven, open-vocabulary robot navigation (value maps, hierarchical scene graphs) for human--robot collaboration on construction sites.
+    \item \textbf{NSF Award No.\ ECCS-2525503}, \textit{Endowing Aerial Robots with Ground Mobility and Multimodal Perception for Autonomous Roof Inspection}: first author of 5 NSF-supported papers (soft pneumatic UAV platform, SaHa hexapod, tactile UAV gripper, pneumatic landing gear, open-vocabulary navigation).
+    \item \textbf{Real-time roof-defect perception:} RRD-SegNet, a mobile-efficient segmentation network that outperformed state-of-the-art models with \textbf{85.2\% precision and 76.8\% recall} (mAP50 74.1\%) on a six-class, 1,350-image dataset; \textbf{F1 = 0.720--0.945 in physical field tests} at 1.62\,ms/frame.
+    \item \textbf{Slope-adaptive legged inspection:} SaHa hexapod with B\'ezier-curve gait, fuzzy-logic slope adaptation, and infrared edge detection. \textit{Simulation:} roof pitches up to 6/12 (26.6\textdegree) with $>$90\% hazard detection. \textit{Physical trials} on a 4/12 (18.4\textdegree) shingled roof mock-up: 33\%/39\% lower pitch/roll variation than a baseline gait and edge avoidance from all 8 approach directions. Won ASCE 2025 First Place.
+    \item \textbf{Soft aerial contact sensing:} soft pneumatic UAV landing and perception platform with modular 4/6/8-leg architectures and visual--tactile--spatial fusion. \textit{Simulation:} stable contact on slopes up to 30\textdegree\ (rigid baseline failed), 95.3\% contact-detection and 89.8\% stable-contact accuracy; a physical soft-leg prototype matched simulated bending in benchtop tests. \textit{Physical drop tests} of the earlier landing gear: 68\% lower impact force and 15\,kPa peak pressure versus rigid gear.
+    \item \textbf{Language-guided navigation:} LLM-driven, open-vocabulary robot navigation with value-map composition and hierarchical scene graphs for construction sites.
+    \item Led the design, fabrication, and experimental validation of these robots; inventor on 4 U.S. provisional patent applications; collaborations with UIUC ECE (Prof.\ K.\ Driggs-Campbell) and Syracuse University (Dr.\ Y.\ Liu).
 \end{itemize}
 
 \entrytitle{Research Assistant}, \entrydetail{DAIC (Digital Architecture and Robotic Construction) Lab, Tsinghua University} \hfill Jul.\ 2021 -- Apr.\ 2023 \\
@@ -109,6 +112,8 @@ Supervisor: Professor Weiguo Xu
 
 %---------- TEACHING AND MENTORING ----------
 \section{Teaching and Mentoring}
+
+\entrytitle{Undergraduate Research Mentor}, \entrydetail{RAISe Lab, UIUC} \,|\, \entrytitle{Teaching Assistant}, \entrydetail{Robotics Seminar, Department of Civil and Environmental Engineering, UIUC}
 
 \entrytitle{Teaching Assistant}, \entrydetail{Robotic Construction Research Series, Robotic Construction Group, Tsinghua University} \hfill Sep.\ 2022 -- Apr.\ 2023 \\
 Supervisor: Professor Weiguo Xu
@@ -168,7 +173,7 @@ Project Leaders: Weiguo Xu, Yuan Gao, Chenwei Sun \,|\, Wujiazhuang, Hebei, Chin
 
 \subsection*{Academic Awards}
 \begin{itemize}[nosep, leftmargin=1.5em]
-    \item \entrytitle{Olympiad Medalist} -- All Engineering Field, 2025 Olympiad in Engineering Science \hfill 2025 \\
+    \item \entrytitle{Gold Medal} -- 2025 Olympiad in Engineering Science \hfill 2025 \\
     Held at the University of Stavanger, Norway \\
     Submission: \entrydetail{Autonomous Drone-based System for Precision, Non-contact Surface Finishing in Construction} \\
     Team: Tianyu Ren, Xiayu Zhao, Houtan Jebelli
@@ -176,7 +181,7 @@ Project Leaders: Weiguo Xu, Yuan Gao, Chenwei Sun \,|\, Wujiazhuang, Hebei, Chin
     2025 ASCE Computing Conference, New Orleans, hosted by the ASCE Computing Division \\
     Submission: \entrydetail{Module-enhanced Slope-Adaptive and Hazard-Aware Hexapod Robotic System for Safe Roof Inspection} \\
     Team: Xiayu Zhao, Houtan Jebelli
-    \item \entrytitle{Journal Cover Feature} -- \entrydetail{Computer-Aided Civil and Infrastructure Engineering} \hfill 2025 \\
+    \item \entrytitle{Featured Journal Cover} -- \entrydetail{Computer-Aided Civil and Infrastructure Engineering}, Volume 40, Issue 23 \hfill 2025 \\
     Paper: \entrydetail{A Computational Method for Real-time Roof Defect Segmentation in Robotic Inspection}
     \item \entrytitle{Outstanding Graduate Award} \hfill 2019
     \item \entrytitle{Outstanding Graduation Design Award} \hfill 2019
@@ -192,20 +197,20 @@ Project Leaders: Weiguo Xu, Yuan Gao, Chenwei Sun \,|\, Wujiazhuang, Hebei, Chin
 
 \subsection*{Academic Scholarship}
 \begin{itemize}[nosep, leftmargin=1.5em]
-    \item \entrytitle{University Graduate Fellowship} (Sponsor: \entrydetail{Pennsylvania State University}) \hfill 2023
-    \item \entrytitle{College of Engineering Scholarship} (Sponsor: \entrydetail{College of Engineering, PSU}) \hfill 2023
+    \item \entrytitle{University Graduate Fellowship} (Sponsor: \entrydetail{Pennsylvania State University}; awarded, not accepted) \hfill 2023
+    \item \entrytitle{College of Engineering Scholarship} (Sponsor: \entrydetail{College of Engineering, PSU}; awarded, not accepted) \hfill 2023
     \item \entrytitle{China National Scholarship} (1/101) \hfill 2018
     \item \entrytitle{China National Scholarship} (1/97) \hfill 2016
     \item \entrytitle{China National Scholarship} (1/94) \hfill 2015 \\
     (Sponsor: \entrydetail{Ministry of Education of the People's Republic of China})
 \end{itemize}
 
-%---------- PATENTS & SOFTWARE COPYRIGHTS ----------
-\section{Patent \& Software Copyright}
+%---------- INTELLECTUAL PROPERTY ----------
+\section{Intellectual Property and Research Software}
 
-\textit{All applications are actively processed by the University of Illinois Office of Technology Management (OTM) for United States Provisional Application.}
+\textit{All four technologies have been filed as U.S. provisional patent applications through the University of Illinois Office of Technology Management (OTM). The three software copyrights have been submitted and are not yet registered.}
 
-\subsection*{Patent Applications}
+\subsection*{U.S. Provisional Patent Applications (Filed)}
 \begin{enumerate}[nosep, leftmargin=1.8em]
     \item BEAM (Bidirectional Environment Abstraction for Multi-Robot): A Method and System for Robotic Navigation in Construction Environments
     \item Modular Bi-Directionally Bendable Soft Pneumatic Multi-Leg UAV Landing and Perception Platform for Contact-Based Infrastructure Inspection
@@ -213,7 +218,7 @@ Project Leaders: Weiguo Xu, Yuan Gao, Chenwei Sun \,|\, Wujiazhuang, Hebei, Chin
     \item UAV-Deployable Soft-Rigid Hexapod Ground Module with Auto-Spinning Locking Undercarriage and Flippable Multimodal Inspection Arm for Non-Destructive Inspection and Multimodal Data Collection on Fragile Infrastructure
 \end{enumerate}
 
-\subsection*{Software Copyright Applications}
+\subsection*{Software Copyrights (Submitted)}
 \begin{enumerate}[nosep, leftmargin=1.8em]
     \item BEAM (Bidirectional Environment Abstraction for Multi-Robot): A Software Framework for Robotic Navigation in Construction Environments
     \item SaHa: Slope-Adaptive and Hazard-Aware Robotic Control Software for Hexapod Roof Inspection
@@ -222,7 +227,7 @@ Project Leaders: Weiguo Xu, Yuan Gao, Chenwei Sun \,|\, Wujiazhuang, Hebei, Chin
 
 %---------- PUBLICATIONS ----------
 \section{Publications}
-{\setlist[enumerate]{itemsep=2pt, topsep=4pt}
+{\setlist[enumerate]{itemsep=1pt, topsep=3pt}
 \InputIfFileExists{CV_latex/publications.tex}{}{\input{publications.tex}}}
 
 %---------- SERVICE ACTIVITIES & PROFESSIONAL LEADERSHIP ----------
@@ -248,7 +253,7 @@ Project Leaders: Weiguo Xu, Yuan Gao, Chenwei Sun \,|\, Wujiazhuang, Hebei, Chin
     \item ASCE International Conference on Computing in Civil Engineering (i3CE 2026)
     \item 42nd International Symposium on Automation and Robotics in Construction (ISARC 2025)
     \item 43rd International Symposium on Automation and Robotics in Construction (ISARC 2026)
-    \item 44th International Symposium on Automation and Robotics in Construction (ISARC 2027)
+    \item 44th International Symposium on Automation and Robotics in Construction (ISARC 2027) (invited, in progress)
     \item 12th International Conference on Industrial Ecology (ISIE 2025)
     \item ASCE CI \& CRC 2026 Joint Conference
     \item 2026 IEEE International Conference on Intelligence and Safety for Robotics / Safety of Industrial Automated Systems (ISR-SIAS 2026)
