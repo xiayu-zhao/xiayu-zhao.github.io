@@ -2,6 +2,7 @@
 title: Disturbance-Resilient Humanoid Balancing on Variable-Friction and Uneven Construction Floors
 collection: publications
 category: books
+garden: humans
 permalink: /publication/2026-06-01-disturbance-resilient-humanoid-balancing
 excerpt: Whole-body balance control keeps humanoid robots stable on slippery, uneven construction floors.
 date: '2026-06-01'

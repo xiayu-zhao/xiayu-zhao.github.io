@@ -4,6 +4,7 @@ permalink: /publication/2021-01-01-research-progress-current-applications-3d-pri
 excerpt: A review of research progress and current applications of 3D printing construction technology.
 title: Research Progress and Current Applications of 3D Printing Construction Technology
 category: manuscripts
+garden: fabrication
 date: '2021-01-01'
 venue: Chinese & Overseas Architecture
 citation: Zhao, X., Xu, W. (2021). &quot;Research Progress and Current Applications of 3D Printing Construction

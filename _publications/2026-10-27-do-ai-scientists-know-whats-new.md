@@ -2,6 +2,7 @@
 title: Do AI Scientists Know What's New?
 collection: publications
 category: preprints
+garden: ai
 permalink: /publication/2026-10-27-do-ai-scientists-know-whats-new
 excerpt: A claim-level novelty check (ClaimNov) for AI scientific discovery pipelines, evaluated with temporal ground
   truth.

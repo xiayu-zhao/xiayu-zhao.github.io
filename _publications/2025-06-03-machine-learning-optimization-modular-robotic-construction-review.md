@@ -2,6 +2,7 @@
 title: 'Machine Learning-Based Optimization for Modular Robotic Systems in Construction: A Review'
 collection: publications
 category: conferences
+garden: fabrication
 permalink: /publication/2025-06-03-machine-learning-optimization-modular-robotic-construction-review
 excerpt: A review of machine learning methods for optimizing modular robotic systems in construction.
 date: '2025-01-01'

@@ -3,6 +3,7 @@ title: Adaptive Intelligence for Robot Navigation Efficiency with a Deep Reinfor
   System
 collection: publications
 category: conferences
+garden: ai
 permalink: /publication/2024-06-01-adaptive-intelligence-robot-navigation
 excerpt: A deep-reinforcement-learning cyber–physical system integrates real-time sensing, decision-making, and
   control to improve robot navigation efficiency in construction.

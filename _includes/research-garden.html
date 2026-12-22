@@ -1,0 +1,16 @@
+{% assign garden_papers = site.publications | where_exp: "p", "p.garden" | sort: "date" %}
+<section class="garden" id="research-garden" aria-label="Research garden">
+<p class="garden__intro">Each flower is a paper, and each plant is a research area. Select a flower to read more.<span class="garden__hint"> Swipe sideways to see every plant.</span></p>
+<div class="garden__scroll"><div class="garden__scene"></div></div>
+<div class="garden__key" hidden>
+<span>Large flower: journal article</span><span>Small flower: conference paper or book chapter</span><span>Bud: preprint</span><span>Newer papers grow higher</span>
+</div>
+<div class="garden__panel" aria-live="polite" hidden></div>
+<noscript><p>The garden needs JavaScript. See the <a href="{{ '/publications/' | relative_url }}">list of publications</a>.</p></noscript>
+<p class="garden__credit">Inspired by <a href="https://ladypary.github.io/">Parisa Rabbani's</a> research garden.</p>
+<script type="application/json" class="garden__data">
+{"plants": {{ site.data.garden | jsonify }},
+"papers": [{% for p in garden_papers %}{"garden": {{ p.garden | jsonify }}, "title": {{ p.title | jsonify }}, "category": {{ p.category | jsonify }}, "year": {{ p.date | date: "%Y" | jsonify }}, "venue": {{ p.venue | jsonify }}, "authors": {{ p.authors | jsonify }}, "summary": {{ p.excerpt | strip_html | strip | jsonify }}, "note": {{ p.cv_note | jsonify }}, "paper": {{ p.paperurl | jsonify }}, "page": {{ p.url | relative_url | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}
+</script>
+<script src="{{ '/assets/js/research-garden.js' | relative_url }}" defer></script>
+</section>

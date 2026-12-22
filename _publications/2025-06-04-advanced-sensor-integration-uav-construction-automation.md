@@ -2,6 +2,7 @@
 title: Advanced Sensor Integration for Enhanced Flight Control in UAV-Based Construction Automation
 collection: publications
 category: conferences
+garden: aerial
 permalink: /publication/2025-06-04-advanced-sensor-integration-uav-construction-automation
 excerpt: Advanced sensor integration improves flight control for UAV-based construction automation.
 date: '2025-07-01'

@@ -28,6 +28,8 @@ I work in the [RAISe Lab](https://raiselab.cee.illinois.edu/), advised by [Dr. H
 
 ## Research
 
+{% include research-garden.html %}
+
 - [**Roof-defect detection:**]({{ '/research/#roof-defect-detection' | relative_url }}) a real-time segmentation network, tested in the field.
 - [**Hexapod roof inspection:**]({{ '/research/#hexapod-roof-inspection' | relative_url }}) a legged robot that adapts to roof slope and avoids edges.
 - [**Soft drone landing and contact sensing:**]({{ '/research/#soft-drone-landing-and-contact-sensing' | relative_url }}) soft legs that let a drone land gently and sense the surface.

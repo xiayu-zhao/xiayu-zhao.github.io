@@ -3,6 +3,7 @@ title: Unmanned Aerial Vehicle-Assisted Humanoid Navigation on Construction Site
   Value Map Composition
 collection: publications
 category: books
+garden: humans
 permalink: /publication/2026-06-02-uav-assisted-humanoid-navigation-voxelization
 excerpt: UAV site scans, adaptive voxelization, and value-map composition guide humanoid robots safely across construction
   sites.

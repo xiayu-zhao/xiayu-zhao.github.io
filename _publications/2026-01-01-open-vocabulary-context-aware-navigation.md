@@ -5,6 +5,7 @@ excerpt: Open-vocabulary construction-site navigation combines LLM-driven value 
 title: 'Open-Vocabulary, Context-Aware Robot Navigation on Construction Sites: Integrating LLM-Driven Value Map
   Composition with Hierarchical Scene Graphs'
 category: conferences
+garden: ai
 date: '2026-01-01'
 venue: Construction Research Congress 2026
 citation: 'Zhao, X., Jebelli, H. (2026). &quot;Open-Vocabulary, Context-Aware Robot Navigation on Construction Sites:

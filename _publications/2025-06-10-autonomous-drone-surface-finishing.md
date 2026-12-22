@@ -4,6 +4,7 @@ permalink: /publication/2025-06-10-autonomous-drone-surface-finishing
 excerpt: An autonomous drone-based system for precision, non-contact surface finishing in construction.
 title: Autonomous Drone-Based System for Precision, Non-contact Surface Finishing in Construction
 category: conferences
+garden: aerial
 date: '2025-06-10'
 venue: Olympiad in Engineering Science
 citation: Ren, T., Zhao, X., Jebelli, H. (2025). &quot;Autonomous Drone-Based System for Precision, Non-contact

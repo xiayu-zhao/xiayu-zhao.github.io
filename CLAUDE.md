@@ -22,6 +22,7 @@ It is a Jekyll site built on the academicpages / Minimal Mistakes template.
 | Cat photo album (`/my-life/cat/`) | `_pages/my-cat.md`; images in `images/cat/web/` |
 | Life-doctrine essay | `_pages/four-dimensional-life-doctrine.md` |
 | Research projects (`/research/`) | `_pages/research.md`. Results come from the full CV; keep them in sync. |
+| Research garden (home and Research pages) | `_includes/research-garden.html`, drawn by `assets/js/research-garden.js`. Plants (research areas, colors) are in `_data/garden.yml`. |
 | Awards | `_pages/awards.md` |
 | CV page (the one linked in the nav) | `_pages/cv.md`. Keep it in sync with the LaTeX CV. |
 | LaTeX CV and its PDF (linked from the CV page) | `CV_latex/CV_XiayuZhao.tex` plus `publications.tex`. Rebuild with `pdflatex` (MiKTeX is installed) run twice from inside `CV_latex/`. |
@@ -36,6 +37,7 @@ It is a Jekyll site built on the academicpages / Minimal Mistakes template.
 ## Conventions
 
 - **Adding news**: create a post in `_posts/`, add a line to the News list in `_pages/about.md` (`<li><time datetime="YYYY-MM">Mon YYYY</time><span>…</span></li>`), and cross-link it from the relevant page (Awards, My Life) if it fits.
+- **Adding a paper to the research garden**: set `garden: <key>` in its `_publications` front matter, with a key from `_data/garden.yml`. A paper without it does not appear in the garden. Keep this field when re-syncing from Scholar.
 - **Colors** are CSS custom properties at the top of `_refinement.scss` (a blue palette). Reuse `var(--theme-heading)`, `var(--theme-accent)` and so on rather than hard-coding colors.
 - **The site is dark-mode only.** The owner found the serif font too faint on the light background. `data-theme="dark"` is hard-coded on `<html>` in `_layouts/default.html` and `cv-layout.html`, the toggle was removed from `_includes/masthead.html`, and `setTheme` always uses dark. That change is in both `assets/js/_main.js` and the prebuilt `assets/js/main.min.js`; Node isn't installed locally, so `main.min.js` was patched by hand. The unused light variables are still in the CSS.
 - **Portrait photo** appears only on the home page (`page.url == "/"` check in `_includes/author-profile.html`). Other pages still show the sidebar name and links.
@@ -82,3 +84,4 @@ It is a Jekyll site built on the academicpages / Minimal Mistakes template.
   - **Website link:** the one-page download link still points to v1.
 - 2026-12-22: merged the November `blue_theme` updates. Added the Research page and rewrote the home page for faculty search committees (summary, CV links, highlights, projects, research news). Tennis news is no longer on the home page; it stays on News and My Life. Olympiad wording is "Gold Medal" on the home, Awards and News pages (the certificate image itself says "Olympiad Medal"). Deleted the template sample pages, `files/` and the talkmap workflow. Working notes, scripts, LaTeX sources and the v2 one-page CV are in `exclude` in `_config.yml`, so they are in the repo but not on the site.
   - **Still to do:** robot photos for the Research page, the UIUC teaching roles on the Teaching page, author lists on Publications, and a Portfolio update.
+- 2026-12-22: added the research garden, at the owner's request, modelled on https://ladypary.github.io/ and credited to it. It is a night scene with 5 plants and 26 papers. Claude chose the grouping of papers into plants; the owner should confirm it.

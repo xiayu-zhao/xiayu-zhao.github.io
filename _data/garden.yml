@@ -1,0 +1,28 @@
+# Plants in the research garden (_includes/research-garden.html), left to right.
+# A paper joins a plant through `garden: <key>` in its _publications front matter.
+# petal: daisy, round, star, cosmos or poppy.
+- key: inspection
+  label: Inspection robots
+  petal: daisy
+  color: "#f3efe0"
+  center: "#e9b949"
+- key: aerial
+  label: Aerial robots
+  petal: round
+  color: "#8fcdf3"
+  center: "#f7e3a1"
+- key: ai
+  label: AI and language models
+  petal: star
+  color: "#f5c462"
+  center: "#a8552f"
+- key: humans
+  label: Humanoids and workers
+  petal: cosmos
+  color: "#f2a0b0"
+  center: "#f6dc8c"
+- key: fabrication
+  label: Digital fabrication
+  petal: poppy
+  color: "#c5abf2"
+  center: "#4a3a78"

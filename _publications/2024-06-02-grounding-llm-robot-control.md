@@ -2,6 +2,7 @@
 title: 'Grounding Large Language Models in Robot Control: Facilitating Human-Robot Collaboration in Construction'
 collection: publications
 category: conferences
+garden: ai
 permalink: /publication/2024-06-02-grounding-llm-robot-control
 excerpt: Large language models translate natural-language commands into robot actions, making human–robot collaboration
   in construction more intuitive and accessible.

@@ -5,6 +5,8 @@ description: "Research projects by Xiayu (Summer) Zhao: roof-defect detection, h
 author_profile: true
 ---
 
+{% include research-garden.html %}
+
 I study how robots can inspect infrastructure autonomously. My dissertation is *Endowing Aerial Robots with Ground Mobility and Multimodal Perception for Autonomous Roof Inspection in Construction*.
 
 I led the design, fabrication, and experimental validation of the robots below. Five of my first-author papers are supported by NSF Award No. ECCS-2525503. They cover the hexapod, the soft landing platform, the tactile gripper, the pneumatic landing gear, and open-vocabulary navigation.
