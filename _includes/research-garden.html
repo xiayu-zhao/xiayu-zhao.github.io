@@ -1,9 +1,11 @@
 {% assign garden_papers = site.publications | where_exp: "p", "p.garden" | sort: "date" %}
 <section class="garden" id="research-garden" data-time="night" data-cheese="{{ '/my-life/cat/' | relative_url }}" aria-label="Research garden">
+<div class="garden__top">
 <p class="garden__intro">See how my research is growing! 🌷 Click on a flower to read more. Garden design inspired by <a href="https://philippelaban.com/">Philippe Laban</a> and <a href="https://ladypary.github.io/">Parisa Rabbani</a>.<span class="garden__hint"> Swipe sideways to see every plant.</span></p>
 <div class="garden__controls" hidden>
 <span class="garden__switch" role="group" aria-label="Time of day"><button type="button" data-set-time="night" aria-pressed="true">Night</button><button type="button" data-set-time="day" aria-pressed="false">Sunny</button></span>
-<button type="button" class="garden__pause">Pause motion</button>
+<button type="button" class="garden__pause" aria-label="Pause motion">Pause</button>
+</div>
 </div>
 <div class="garden__scroll"><div class="garden__scene"></div></div>
 <div class="garden__key" hidden>

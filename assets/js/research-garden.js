@@ -292,7 +292,8 @@
     pause.hidden = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     pause.addEventListener("click", function () {
       var paused = garden.classList.toggle("garden--paused");
-      pause.textContent = paused ? "Play motion" : "Pause motion";
+      pause.textContent = paused ? "Play" : "Pause";
+      pause.setAttribute("aria-label", pause.textContent + " motion");
     });
     garden.querySelector(".garden__controls").hidden = false;
   }

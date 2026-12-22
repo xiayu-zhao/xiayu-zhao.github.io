@@ -55,7 +55,7 @@ window.GardenScene = (function () {
       });
     }
     make("sky-night", [[0, "#2a2458"], [0.6, "#6a4a86"], [1, "#c97f8e"]]);
-    make("sky-day", [[0, "#6fbdea"], [1, "#d9f0fa"]]);
+    make("sky-day", [[0, "#7bbade"], [1, "#dceff7"]]);
     make("lamp", [[0, "#ffe2a0"], [1, "#f3a94f"]]);
     make("pane", [[0, "#e6f6fd"], [1, "#93cbe8"]]);
     make("shell", [[0, "#ffffff"], [1, "#b9c7da"]]);
@@ -83,9 +83,9 @@ window.GardenScene = (function () {
     box(day, 0, 0, width, 260, 0, "url(#garden-sky-day)");
     var sun = at(day, 50, 46);
     var rays = group(sun, "garden__rays");
-    for (i = 0; i < 12; i++) line(rays, "M0 -29V-37", "#ffd35c", 3, { transform: "rotate(" + i * 30 + ")" });
-    dot(sun, 0, 0, 22, "#ffd35c");
-    dot(sun, 0, 0, 17, "#ffe38f");
+    for (i = 0; i < 12; i++) line(rays, "M0 -29V-37", "#efcc6c", 3, { transform: "rotate(" + i * 30 + ")" });
+    dot(sun, 0, 0, 22, "#efcc6c");
+    dot(sun, 0, 0, 17, "#f4dd9a");
     [[220, 28, 1], [600, 22, 0.8], [930, 40, 1.1]].forEach(function (cloud, n) {
       var drift = group(at(day, cloud[0], cloud[1], cloud[2]), "garden__cloud");
       drift.style.animationDelay = -n * 9 + "s";

@@ -7,29 +7,29 @@
   label: Inspection robots
   petal: daisy
   color: "#f3efe0"
-  day_color: "#fffdf4"
+  day_color: "#fefcf5"
   center: "#e9b949"
 - key: aerial
   label: Aerial robots
   petal: round
   color: "#8fcdf3"
-  day_color: "#4a9fe0"
+  day_color: "#599dd1"
   center: "#f7e3a1"
 - key: humans
   label: Humanoids and workers
   petal: cosmos
   color: "#f2a0b0"
-  day_color: "#ec7f97"
+  day_color: "#e18a9d"
   center: "#f6dc8c"
 - key: ai
   label: AI and language models
   petal: star
   color: "#f5c462"
-  day_color: "#f5b22e"
+  day_color: "#e1ab42"
   center: "#a8552f"
 - key: fabrication
   label: Digital fabrication
   petal: poppy
   color: "#c5abf2"
-  day_color: "#a682e6"
+  day_color: "#a98cdc"
   center: "#4a3a78"
