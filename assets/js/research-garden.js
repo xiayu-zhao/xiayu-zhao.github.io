@@ -174,7 +174,7 @@
     var large = paper.category === "manuscripts";
     var at = svg("g", { transform: "translate(" + place.x + " " + (GROUND - place.height) + ")" }, parent);
     var flower = svg("g", {
-      class: "garden__flower", role: "button", tabindex: "-1", "aria-pressed": "false",
+      class: "garden__flower", role: "button", tabindex: "-1", "aria-haspopup": "dialog",
       "aria-label": paper.title + ". " + (TYPES[paper.category] || "Paper") + ", " + paper.year + ". " + areaNames(plants) + "."
     }, at);
     setPetalColor(flower, plants[0]);
@@ -237,32 +237,12 @@
     });
   }
 
-  function addAuthors(parent, authors) {
-    var me = authors.indexOf("Xiayu Zhao");
-    var shown = authors.length > 8 ? authors.slice(0, Math.max(5, me + 1)) : authors;
-    shown.forEach(function (name, i) {
-      if (i) parent.appendChild(document.createTextNode(", "));
-      if (i === me) html("strong", "", name, parent);
-      else parent.appendChild(document.createTextNode(name));
-    });
-    if (shown.length < authors.length) parent.appendChild(document.createTextNode(", et al."));
-  }
-
-  function showPaper(panel, item) {
-    var paper = item.paper;
-    panel.textContent = "";
-    panel.hidden = false;
-    panel.style.setProperty("--flower", item.plants[0].color);
-    html("p", "garden__meta", areaNames(item.plants) + " · " + (TYPES[paper.category] || "Paper") + " · " + paper.year, panel);
-    html("p", "garden__title", paper.title, panel);
-    addAuthors(html("p", "garden__authors", "", panel), paper.authors || []);
-    html("p", "garden__venue", paper.venue + (paper.note ? " (" + paper.note + ")" : ""), panel);
-    html("p", "garden__summary", paper.summary, panel);
-    var links = html("p", "publication-links", "", panel);
-    if (paper.paper) {
-      html("a", "", paper.paper.indexOf("scholar.google") > -1 ? "Google Scholar" : "Paper", links).href = paper.paper;
-    }
-    html("a", "", "Citation", links).href = paper.page;
+  // The card is the one from the Research page (_includes/paper-card.html).
+  function showPaper(popup, card) {
+    var body = popup.querySelector(".garden__popup-body");
+    body.replaceChildren(document.importNode(card, true));
+    popup.showModal();
+    body.scrollTop = 0;
   }
 
   function remember(key, value) {
@@ -300,7 +280,9 @@
 
   function build(garden) {
     var data = JSON.parse(garden.querySelector(".garden__data").textContent);
-    var panel = garden.querySelector(".garden__panel");
+    var popup = garden.querySelector(".garden__popup");
+    var cards = garden.querySelector(".garden__cards").content.querySelectorAll(".paper-card");
+    data.papers.forEach(function (paper, i) { paper.card = cards[i]; });
     // `garden` is one plant key or a list of two; turn it into plant positions, left to right.
     data.papers = data.papers.filter(function (paper) {
       paper.plants = [].concat(paper.garden).map(function (key) {
@@ -321,9 +303,13 @@
     addControls(garden);
 
     function select(item) {
-      flowers.forEach(function (other) { other.node.setAttribute("aria-pressed", String(other === item)); });
-      showPaper(panel, item);
+      flowers.forEach(function (other) { other.node.classList.toggle("is-chosen", other === item); });
+      showPaper(popup, item.paper.card);
     }
+    popup.addEventListener("click", function (event) {
+      // A click on the dialog itself, not on its content, is a click outside the card.
+      if (event.target === popup || event.target.closest(".garden__close")) popup.close();
+    });
     // One tab stop for the garden; arrow keys move between flowers.
     function focus(index) {
       var next = (index + flowers.length) % flowers.length;
