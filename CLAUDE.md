@@ -21,11 +21,12 @@ It is a Jekyll site built on the academicpages / Minimal Mistakes template.
 | **My Life** page (`/my-life/`) | `_pages/markdown.md` (file name is historical) |
 | Cat photo album (`/my-life/cat/`) | `_pages/my-cat.md`; images in `images/cat/web/` |
 | Life-doctrine essay | `_pages/four-dimensional-life-doctrine.md` |
+| Research projects (`/research/`) | `_pages/research.md`. Results come from the full CV; keep them in sync. |
 | Awards | `_pages/awards.md` |
 | CV page (the one linked in the nav) | `_pages/cv.md`. Keep it in sync with the LaTeX CV. |
 | LaTeX CV and its PDF (linked from the CV page) | `CV_latex/CV_XiayuZhao.tex` plus `publications.tex`. Rebuild with `pdflatex` (MiKTeX is installed) run twice from inside `CV_latex/`. |
 | Source notes the owner gives for CV updates | `cv_sources/` (for example `PatentList.txt`, `updating-review_list.txt`) |
-| `_data/cv.json` / `/cv-json/` | Leftover template placeholder data that isn't used. Ignore it. |
+| `_data/cv.json` | Leftover template placeholder data that isn't used. Ignore it. |
 | Publications | `_publications/*.md` (synced from Google Scholar) |
 | News posts | `_posts/YYYY-MM-DD-slug.md` (shown at `/year-archive/`) |
 | Custom `<head>` (fonts, favicons) | `_includes/head/custom.html` |
@@ -79,3 +80,5 @@ It is a Jekyll site built on the academicpages / Minimal Mistakes template.
   - **Full CV layout:** to stay at 6 pages it now uses 0.5in margins, `\linespread{0.97}`, section spacing of 8pt/4pt and publication `itemsep` of 1pt.
   - **Not committed:** `cv_sources/paper_files/` (publisher PDFs; the repo is public and Jekyll would serve them), the advisor's comments file and the Scholar PDF.
   - **Website link:** the one-page download link still points to v1.
+- 2026-12-22: merged the November `blue_theme` updates. Added the Research page and rewrote the home page for faculty search committees (summary, CV links, highlights, projects, research news). Tennis news is no longer on the home page; it stays on News and My Life. Olympiad wording is "Gold Medal" on the home, Awards and News pages (the certificate image itself says "Olympiad Medal"). Deleted the template sample pages, `files/` and the talkmap workflow. Working notes, scripts, LaTeX sources and the v2 one-page CV are in `exclude` in `_config.yml`, so they are in the repo but not on the site.
+  - **Still to do:** robot photos for the Research page, the UIUC teaching roles on the Teaching page, author lists on Publications, and a Portfolio update.

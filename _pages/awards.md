@@ -7,7 +7,7 @@ author_profile: true
 
 ## Academic Awards
 
-* **Olympiad Medalist**, Across engineering fields, 2025 Olympiad in Engineering Science, University of Stavanger, Norway (2025)
+* **Gold Medal**, 2025 Olympiad in Engineering Science, University of Stavanger, Norway (2025)
   * Submission: *Autonomous Drone-based System for Precision, Non-contact Surface Finishing in Construction*
   * Team: Tianyu Ren, Xiayu (Summer) Zhao, Houtan Jebelli
 
@@ -15,7 +15,7 @@ author_profile: true
   * Submission: *Module-enhanced Slope-Adaptive and Hazard-Aware Hexapod Robotic System for Safe Roof Inspection*
   * Team: Xiayu (Summer) Zhao, Houtan Jebelli
 
-* **Journal Cover Feature**, *Computer-Aided Civil and Infrastructure Engineering* (2025)
+* **Featured Journal Cover**, *Computer-Aided Civil and Infrastructure Engineering*, Volume 40, Issue 23 (2025)
   * Paper: *A Computational Method for Real-time Roof Defect Segmentation in Robotic Inspection*
 
 * **Outstanding Graduate Award**, Tianjin University (2019)
@@ -41,9 +41,9 @@ author_profile: true
 
 ## Scholarships and Fellowships
 
-* **University Graduate Fellowship**, Pennsylvania State University (2023)
+* **University Graduate Fellowship**, Pennsylvania State University (2023; awarded, not accepted)
 
-* **College of Engineering Scholarship**, Pennsylvania State University, College of Engineering (2023)
+* **College of Engineering Scholarship**, Pennsylvania State University, College of Engineering (2023; awarded, not accepted)
 
 
 
