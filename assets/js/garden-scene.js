@@ -64,7 +64,9 @@ window.GardenScene = (function () {
     make("beam-day", [[0, "#d8f6ff", 0.85], [1, "#d8f6ff", 0.25]]);
     make("eave", [[0, "#10163a", 0.4], [1, "#10163a", 0]]);
     var clip = add(defs, "clipPath", { id: "garden-roof" });
-    shape(clip, "M92 " + ROOF_TOP + "H668L762 " + EAVE + "H-2Z", "#fff");
+    shape(clip, "M112 " + ROOF_TOP + "H888L1002 " + EAVE + "H-2Z", "#fff");
+    // The climbing hexapod comes up from behind the eave and leaves over the ridge.
+    box(add(defs, "clipPath", { id: "garden-climb" }), 560, 63, 300, EAVE - 67, 0, "#fff");
   }
 
   function drawSky(root, width) {
@@ -84,57 +86,58 @@ window.GardenScene = (function () {
     for (i = 0; i < 12; i++) line(rays, "M0 -29V-37", "#ffd35c", 3, { transform: "rotate(" + i * 30 + ")" });
     dot(sun, 0, 0, 22, "#ffd35c");
     dot(sun, 0, 0, 17, "#ffe38f");
-    [[180, 26, 1], [470, 20, 0.8], [690, 40, 1.1]].forEach(function (cloud, n) {
+    [[220, 28, 1], [600, 22, 0.8], [930, 40, 1.1]].forEach(function (cloud, n) {
       var drift = group(at(day, cloud[0], cloud[1], cloud[2]), "garden__cloud");
       drift.style.animationDelay = -n * 9 + "s";
       shape(drift, "M-30 10q-12 0 -12 -9t13 -9q3 -11 16 -11t17 10q14 -4 18 7q12 0 12 7t-10 5Z", "#fff", { opacity: 0.92 });
     });
-    shape(root, "M0 196Q40 150 80 176V260H0ZM680 176Q730 146 760 176V260H680Z", "", { class: "garden__hill" });
+    shape(root, "M0 196Q40 150 80 176V260H0ZM920 176Q970 146 1000 176V260H920Z", "", { class: "garden__hill" });
   }
 
   function drawWall(root, ground) {
     var i;
-    box(root, 0, EAVE, 760, ground - EAVE + 4, 0, "", { class: "garden__side" });
-    box(root, 28, EAVE - 4, 704, ground - EAVE + 8, 0, "", { class: "garden__wall" });
-    for (i = 0; 214 + i * 16 < ground - 22; i++) line(root, "M28 " + (214 + i * 16) + "H732", "", 1.2, { class: "garden__board" });
+    box(root, 0, EAVE, 1000, ground - EAVE + 4, 0, "", { class: "garden__side" });
+    box(root, 28, EAVE - 4, 944, ground - EAVE + 8, 0, "", { class: "garden__wall" });
+    for (i = 0; 214 + i * 16 < ground - 22; i++) line(root, "M28 " + (214 + i * 16) + "H972", "", 1.2, { class: "garden__board" });
     box(root, 28, EAVE - 4, 7, ground - EAVE + 4, 0, "", { class: "garden__corner" });
-    box(root, 725, EAVE - 4, 7, ground - EAVE + 4, 0, "", { class: "garden__corner" });
-    box(root, 35, ground - 22, 690, 26, 0, "", { class: "garden__base" });
-
-    box(root, 639, 223, 62, 64, 2, "", { class: "garden__trim" });
-    box(root, 642, 226, 56, 58, 0, "url(#garden-pane)", { class: "garden__day" });
-    line(root, "M650 262L672 234M660 270L688 236", "#fff", 3, { opacity: 0.6, class: "garden__day" });
-    box(root, 642, 226, 56, 58, 0, "url(#garden-lamp)", { class: "garden__night" });
-    line(root, "M670 226V284M642 255H698", "", 2.6, { class: "garden__trim-line" });
+    box(root, 965, EAVE - 4, 7, ground - EAVE + 4, 0, "", { class: "garden__corner" });
+    box(root, 35, ground - 22, 930, 26, 0, "", { class: "garden__base" });
   }
 
   function drawRoof(root) {
-    box(root, 556, 30, 36, 44, 0, "", { class: "garden__chimney" });
-    box(root, 551, 24, 46, 8, 1, "", { class: "garden__chimney-cap" });
+    box(root, 756, 30, 36, 44, 0, "", { class: "garden__chimney" });
+    box(root, 751, 24, 46, 8, 1, "", { class: "garden__chimney-cap" });
     var roof = add(group(root), "g", { "clip-path": "url(#garden-roof)" });
     var tab = 30;
     var row = 14.7;
-    box(roof, -10, ROOF_TOP, 780, EAVE - ROOF_TOP, 0, "", { class: "garden__gap" });
+    box(roof, -10, ROOF_TOP, 1020, EAVE - ROOF_TOP, 0, "", { class: "garden__gap" });
     // Draw the bottom row first, so each row overlaps the one below it.
     for (var r = 8; r >= 0; r--) {
-      for (var c = -1; c < 27; c++) {
+      for (var c = -1; c < 35; c++) {
         var x = -10 + c * tab + (r % 2 ? tab / 2 : 0) + 0.5;
         var y = ROOF_TOP + r * row;
-        if (x + tab < 92 - (r + 1) * row * 0.72 || x > 668 + (r + 1) * row * 0.72) continue;
+        if (x + tab < 112 - (r + 1) * row * 0.9 || x > 888 + (r + 1) * row * 0.9) continue;
         var bottom = "V" + (y + row - 2.7) + "q0 4.5 -4.5 4.5h-20q-4.5 0 -4.5 -4.5Z";
         shape(roof, "M" + x + " " + y + "h29" + bottom, "", { class: "garden__gap", transform: "translate(0 2)" });
         shape(roof, "M" + x + " " + y + "h29" + bottom, "", { class: "garden__shingle-" + Math.floor(vary(5 + r * 31 + c * 7) * 5) });
       }
     }
     // Missing and damaged shingles.
-    [[195, 127, "#231b36"], [210, 141.5, "#231b36"], [436, 97.5, "#a3402f"], [572, 156.5, "#a3402f"], [601, 156.5, "#231b36"]].forEach(function (d) {
+    [[330, 127, "#231b36"], [345, 141.5, "#231b36"], [736, 97.5, "#a3402f"], [497, 156.5, "#a3402f"], [526, 156.5, "#231b36"]].forEach(function (d) {
       box(roof, d[0], d[1], 28, 14, 1, d[2]);
     });
-    box(root, 88, 63, 584, 8, 3, "", { class: "garden__ridge" });
-    box(root, 0, EAVE, 760, 18, 0, "url(#garden-eave)");
-    box(root, -4, EAVE - 4, 768, 9, 3, "", { class: "garden__trim" });
+    box(root, 108, 63, 784, 8, 3, "", { class: "garden__ridge" });
+    box(root, 0, EAVE, 1000, 18, 0, "url(#garden-eave)");
+    box(root, -4, EAVE - 4, 1008, 9, 3, "", { class: "garden__trim" });
+    // Dormer window.
+    shape(root, "M166 178V122L206 92L246 122V178Z", "", { class: "garden__wall" });
+    box(root, 185, 126, 42, 44, 2, "", { class: "garden__trim" });
+    box(root, 188, 129, 36, 38, 0, "url(#garden-pane)", { class: "garden__day" });
+    box(root, 188, 129, 36, 38, 0, "url(#garden-lamp)", { class: "garden__night" });
+    line(root, "M206 129V167M188 148H224", "", 2.4, { class: "garden__trim-line" });
+    line(root, "M158 126L206 90L254 126", "", 6, { class: "garden__trim-line" });
     // Detection boxes, as a vision model would draw them.
-    [[186, 119, 60, 41], [428, 90, 46, 28], [562, 148, 76, 29]].forEach(function (d, i) {
+    [[321, 119, 60, 41], [727, 90, 46, 28], [487, 148, 76, 29]].forEach(function (d, i) {
       var x = d[0], y = d[1], w = d[2], h = d[3];
       line(root, "M" + x + " " + (y + 7) + "V" + y + "h7M" + (x + w - 7) + " " + y + "h7v7M" + (x + w) + " " + (y + h - 7) +
         "v7h-7M" + (x + 7) + " " + (y + h) + "h-7v-7", "#ffc04d", 2, { class: "garden__detect" }).style.animationDelay = i * 0.8 + "s";
@@ -151,8 +154,12 @@ window.GardenScene = (function () {
     dot(hub, 0, 0, radius * 0.42, MID);
     line(hub, "M0 " + -radius * 0.7 + "V" + radius * 0.7, MID, 1);
   }
-  // Hybrid UAV-UGV: a quadcopter carrying a wheeled ground module.
-  function drawHybrid(g) {
+  // Hybrid UAV-UGV: a quadcopter with a crawler ("tracks") or hexapod ("legs") ground module.
+  function drawHybrid(g, module) {
+    if (module === "legs") {
+      shadow(at(g, 0, 43), 40);
+      line(g, "M-14 17L-25 9L-28 42M-2 18L-9 9L-11 42M12 17L21 9L22 42", SHADE, 3.4);
+    }
     line(g, "M-12 -2L-27 -9M12 -2L27 -9", SHADE, 3);
     rotor(g, -27, -15, 15);
     rotor(g, 27, -15, 15);
@@ -163,12 +170,91 @@ window.GardenScene = (function () {
     shape(g, "M-10 -7Q0 -13 10 -7L8 -3H-8Z", DARK);
     dot(g, -16, 1, 1.8, "#ff7d7d");
     dot(g, 16, 1, 1.8, "#7df0a8");
-    box(g, -7, 8, 14, 4, 1, SHADE);
-    box(g, -25, 12, 50, 9, 4, "url(#garden-shell)");
+    box(g, -7, 8, 14, 5, 1, SHADE);
+    box(g, -24, 12, 48, 9, 4, "url(#garden-shell)");
     box(g, -14, 14.5, 28, 3, 1.5, BLUE);
-    [-18, 0, 18].forEach(function (x) { wheel(g, x, 24, 7); });
-    dot(g, 29, 13, 4.6, DARK);
-    dot(g, 30.5, 13.5, 2, LENS);
+    if (module === "legs") {
+      line(g, "M-18 18L-36 7L-42 43M3 19L7 8L8 43M18 18L34 7L40 43", LIGHT, 4);
+      [[-36, 7], [7, 8], [34, 7]].forEach(function (p) { dot(g, p[0], p[1], 2.7, BLUE); });
+      [[-42, 43], [8, 43], [40, 43]].forEach(function (p) { dot(g, p[0], p[1], 2.6, DARK); });
+    } else {
+      // Crawler belt: sloped at both ends, with treads and road wheels.
+      var belt = "M-26 20H26Q35 20 33 27L27 35Q25 38 20 38H-20Q-25 38 -27 35L-33 27Q-35 20 -26 20Z";
+      shape(g, belt, "#1b2347");
+      line(g, belt, "#8794b4", 3.4, { "stroke-dasharray": "3.2 2.8", "stroke-linecap": "butt" });
+      [[-26, 26.5], [26, 26.5], [-14, 31], [-4.6, 31], [4.6, 31], [14, 31]].forEach(function (w) {
+        dot(g, w[0], w[1], 4, MID);
+        dot(g, w[0], w[1], 1.5, DARK);
+      });
+      line(g, "M-14 24.5H14", SHADE, 2.4);
+    }
+    dot(g, 28, 12, 4.6, DARK);
+    dot(g, 29.5, 12.5, 2, LENS);
+  }
+
+  // Hexapod seen from above, heading towards -y. It walks on two alternating sets of three legs.
+  function drawClimber(g) {
+    oval(g, 2, 4, 30, 28, "#0b1a2a", { opacity: 0.3 });
+    [
+      ["M-8 -13L-22 -25L-30 -36M9 -1L26 -4L38 -9M-8 13L-22 19L-31 32", [[-22, -25], [26, -4], [-22, 19]], [[-30, -36], [38, -9], [-31, 32]]],
+      ["M8 -13L23 -20L34 -27M-9 -1L-26 0L-38 7M8 13L21 22L27 35", [[23, -20], [-26, 0], [21, 22]], [[34, -27], [-38, 7], [27, 35]]]
+    ].forEach(function (legs, i) {
+      var tripod = group(g, "garden__tripod" + (i ? " garden__tripod--second" : ""));
+      line(tripod, legs[0], LIGHT, 4);
+      legs[1].forEach(function (p) { dot(tripod, p[0], p[1], 2.7, BLUE); });
+      legs[2].forEach(function (p) { dot(tripod, p[0], p[1], 2.6, DARK); });
+    });
+    shape(g, "M-7 -21H7L11.5 -11V12L7 21H-7L-11.5 12V-11Z", "url(#garden-shell)", { stroke: SHADE, "stroke-width": 1 });
+    box(g, -3, -6, 6, 19, 3, BLUE);
+    box(g, -8, -29, 16, 11, 4, DARK);
+    dot(g, -3.4, -25.5, 1.9, LENS);
+    dot(g, 3.4, -25.5, 1.9, LENS);
+  }
+
+  // Points at equal distances along cubic curves that share end points: [x, y, heading in degrees].
+  function pointsAlong(start, curves, count) {
+    var fine = [start];
+    var length = [0];
+    curves.forEach(function (c) {
+      var from = fine[fine.length - 1];
+      for (var i = 1; i <= 60; i++) {
+        var t = i / 60, u = 1 - t;
+        var last = fine[fine.length - 1];
+        var p = [0, 1].map(function (k) {
+          return u * u * u * from[k] + 3 * u * u * t * c[k] + 3 * u * t * t * c[k + 2] + t * t * t * c[k + 4];
+        });
+        fine.push(p);
+        length.push(length[length.length - 1] + Math.hypot(p[0] - last[0], p[1] - last[1]));
+      }
+    });
+    var points = [];
+    for (var n = 0, i = 1; n <= count; n++) {
+      var goal = length[length.length - 1] * n / count;
+      while (i < fine.length - 1 && length[i] < goal) i++;
+      var a = fine[i - 1], b = fine[i];
+      var part = (goal - length[i - 1]) / (length[i] - length[i - 1]);
+      points.push([a[0] + (b[0] - a[0]) * part, a[1] + (b[1] - a[1]) * part, Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI + 90]);
+    }
+    return points;
+  }
+
+  // The hexapod climbs a curved route from the eave to the ridge, then starts again.
+  function drawClimb(root) {
+    var start = [700, 238];
+    var curves = [[700, 200, 744, 188, 742, 158], [740, 124, 690, 122, 688, 90], [686, 66, 696, 50, 696, 24]];
+    var route = "M" + start.join(" ") + curves.map(function (c) { return "C" + c.join(" "); }).join("");
+    var points = pointsAlong(start, curves, 40);
+    var frames = points.map(function (p, i) {
+      return (i * 2.5) + "%{transform:translate(" + p[0].toFixed(1) + "px," + p[1].toFixed(1) + "px) rotate(" + p[2].toFixed(1) + "deg)}";
+    });
+    add(root, "style").textContent = "@keyframes garden-climb{" + frames.join("") + "}";
+    var climb = add(root, "g", { "clip-path": "url(#garden-climb)" });
+    line(climb, route, "#fff", 2.2, { "stroke-dasharray": "1 6", opacity: 0.9 });
+    line(climb, route, AMBER, 2.8, { pathLength: 100, class: "garden__climbed" });
+    var climber = group(climb, "garden__climber");
+    var rest = points[21]; // where it stands when motion is off
+    climber.style.transform = "translate(" + rest[0].toFixed(1) + "px," + rest[1].toFixed(1) + "px) rotate(" + rest[2].toFixed(1) + "deg)";
+    drawClimber(at(climber, 0, 0, 0.84));
   }
 
   function water(parent, d, drops) {
@@ -220,10 +306,10 @@ window.GardenScene = (function () {
     shape(g, "M22 -43H40L38 -28H24Z", BLUE);
     shape(g, "M39 -34L52 -44L54 -41L39 -29Z", BLUE);
     shape(g, "M50 -47L57 -42L54 -38Z", "#3f93c6");
-    water(g, "M55 -41Q66 -38 68 -8", [[60, -34], [66, -22], [70, -10], [62, -18]]);
+    water(g, "M55 -41Q77 -40 84 -8", [[64, -38], [75, -28], [84, -12], [72, -18]]);
   }
 
-  function drawHexapod(g, watering) {
+  function drawHexapod(g) {
     shadow(g, 34);
     line(group(g, "garden__step"), "M-14 -20L-26 -30L-30 0M0 -20L-8 -32L-7 0M14 -20L24 -31L22 0", SHADE, 3.6);
     box(g, -23, -27, 46, 12, 6, "url(#garden-shell)");
@@ -233,12 +319,10 @@ window.GardenScene = (function () {
     [[-34, -27], [8, -31], [32, -28]].forEach(function (p) { dot(near, p[0], p[1], 2.6, DARK); });
     box(g, 17, -33, 14, 11, 4, DARK);
     dot(g, 26.5, -27.5, 2.6, LENS);
-    if (watering) {
-      box(g, -16, -42, 24, 15, 6, "url(#garden-tank)", { stroke: LIGHT, "stroke-width": 1.4 });
-      line(g, "M4 -40Q14 -52 26 -47", SHADE, 3);
-      shape(g, "M24 -51L33 -47L27 -42Z", DARK);
-      water(g, "M30 -46Q48 -48 53 -8", [[44, -38], [51, -24], [55, -10], [46, -22]]);
-    }
+    box(g, -16, -42, 24, 15, 6, "url(#garden-tank)", { stroke: LIGHT, "stroke-width": 1.4 });
+    line(g, "M4 -40Q14 -52 26 -47", SHADE, 3);
+    shape(g, "M24 -51L33 -47L27 -42Z", DARK);
+    water(g, "M30 -46Q48 -48 53 -8", [[44, -38], [51, -24], [55, -10], [46, -22]]);
   }
 
   // A cat facing right, standing on y = 0. Legs swing from the hip.
@@ -277,8 +361,8 @@ window.GardenScene = (function () {
   }
 
   function drawGround(root, width, ground, height) {
-    shape(root, "M0 " + ground + "Q190 " + (ground - 8) + " 380 " + ground + "T" + width + " " + (ground - 2) + "V" + height + "H0Z", "", { class: "garden__ground" });
-    for (var i = 0; i < 80; i++) {
+    shape(root, "M0 " + ground + "Q250 " + (ground - 6) + " 500 " + ground + "T" + width + " " + (ground - 2) + "V" + height + "H0Z", "", { class: "garden__ground" });
+    for (var i = 0; i < 110; i++) {
       var h = 5 + vary(i + 400) * 9;
       line(root, "M" + (vary(i + 300) * width).toFixed(1) + " " + (ground + 2) + "q" + (vary(i + 500) * 6 - 3).toFixed(1) + " " + (-h / 2).toFixed(1) +
         " " + (vary(i + 600) * 8 - 4).toFixed(1) + " " + (-h).toFixed(1), "", 1.3, { class: "garden__grass" });
@@ -291,22 +375,21 @@ window.GardenScene = (function () {
     drawWall(root, ground);
     drawRoof(root);
 
-    drawHexapod(group(at(root, 500, 146), "garden__creep"), false);
-    drawHybrid(group(at(root, 668, 112, 0.9), "garden__drive"));
-
+    drawClimb(root);
+    drawHybrid(at(root, 852, 134), "legs");
     var patrol = group(root, "garden__patrol");
     ["night", "day"].forEach(function (time) {
-      shape(patrol, "M315 57L300 124L196 168L168 118Z", "url(#garden-beam-" + time + ")", { class: "garden__" + time });
+      shape(patrol, "M447 56L425 124L322 172L300 120Z", "url(#garden-beam-" + time + ")", { class: "garden__" + time });
     });
-    drawHybrid(add(at(patrol, 352, 42, -1.2, 1.2), "g", { transform: "rotate(-6)" }));
+    drawHybrid(add(at(patrol, 482, 40, -1.2, 1.2), "g", { transform: "rotate(-6)" }), "tracks");
 
     drawGround(root, width, ground, height);
   }
 
   function drawFront(root, ground, cheeseUrl) {
-    drawRover(at(root, 150, ground + 4, 0.92));
-    drawHumanoid(at(root, 440, ground + 4, 0.98));
-    drawHexapod(at(root, 606, ground + 4, -0.88, 0.88), true);
+    drawRover(at(root, 242, ground + 4, 0.92));
+    drawHumanoid(at(root, 408, ground + 4, 0.98));
+    drawHexapod(at(root, 736, ground + 4, -0.88, 0.88));
 
     var stray = group(at(root, 0, ground + 8, 1.05), "garden__cat garden__cat--stray");
     drawCat(stray, {

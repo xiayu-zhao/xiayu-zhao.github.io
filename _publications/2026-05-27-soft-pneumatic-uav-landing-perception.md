@@ -6,7 +6,7 @@ excerpt: A soft pneumatic UAV landing and perception platform combines visual, t
 title: A soft pneumatic UAV landing and perception platform for gentle contact-based infrastructure inspection via
   visual-tactile-spatial multimodal sensing
 category: manuscripts
-garden: aerial
+garden: [inspection, aerial]
 garden_label: 'Soft landing|platform'
 date: '2026-05-27'
 venue: Computer-Aided Civil and Infrastructure Engineering

@@ -1,14 +1,21 @@
 /* Draws the research garden from the JSON in _includes/research-garden.html.
    Plants come from _data/garden.yml and flowers from _publications.
+   A paper with two keys in `garden` grows between those two plants, which must be neighbours.
    The house, robots and cats are in garden-scene.js. */
 (function () {
   "use strict";
 
   var NS = "http://www.w3.org/2000/svg";
-  var PLANT_WIDTH = 152;
-  var GROUND = 634;
-  var HEIGHT = 716;
-  var STEP = 52;
+  var WIDTH = 1000;
+  var HEIGHT = 580;
+  var GROUND = 500;
+  var FIRST_PLANT = 107;
+  var PLANT_STEP = 194;
+  // Heights above the ground: two rows of side flowers, the top of each plant,
+  // and the flower between two plant tops.
+  var ROWS = [92, 172];
+  var TIP = 226;
+  var BETWEEN_TIPS = 240;
   var TYPES = {
     manuscripts: "Journal article",
     conferences: "Conference paper",
@@ -103,65 +110,131 @@
     svg("tspan", { x: x, dy: 17, class: "garden__since" }, node).textContent = since;
   }
 
-  function drawPlant(root, plant, papers, index, flowers) {
-    var x = PLANT_WIDTH * (index + 0.5);
-    var group = svg("g", { class: "garden__plant" }, root);
-    group.style.setProperty("--night-petal", plant.color);
-    group.style.setProperty("--day-petal", plant.day_color || plant.color);
-    var stems = svg("g", {}, group);
-    var names = svg("g", {});
-    var last = papers.length - 1;
-    var base = GROUND - 98 - vary(index + 7) * 14;
-    var tipY = base - last * STEP;
-    var lean = (vary(index + 21) - 0.5) * 10;
+  function plantX(index) { return FIRST_PLANT + index * PLANT_STEP; }
 
-    // The main stem is a quadratic curve; branches start from points on it.
-    var bendX = x - lean;
-    var tipX = x + lean;
-    function onStem(t) {
-      var u = 1 - t;
-      return {
-        x: u * u * x + 2 * u * t * bendX + t * t * tipX,
-        y: u * u * GROUND + 2 * u * t * (GROUND + tipY) / 2 + t * t * tipY
-      };
+  // Gives every paper a place. Papers arrive oldest first, so newer ones go higher.
+  // Room: 5 papers on one plant, and up to 3 shared between two neighbours.
+  function placePapers(plants, papers) {
+    var places = [];
+    var taken = {}; // "gap,row,side" for flowers that sit beside a plant
+    function sharedAfter(index) {
+      return papers.filter(function (paper) { return paper.plants.length === 2 && paper.plants[0] === index; });
     }
-    svg("path", {
-      d: "M" + x + " " + (GROUND + 3) + "Q" + bendX + " " + (GROUND + tipY) / 2 + " " + tipX + " " + tipY,
-      pathLength: 1, class: "garden__stem"
-    }, stems);
+    function place(paper, x, height) { places.push({ paper: paper, x: x, height: height }); }
 
-    papers.forEach(function (paper, i) {
-      var side = i % 2 ? 1 : -1; // same on every plant, so neighbours do not collide
-      var y = base - i * STEP;
-      var fx = tipX;
-      if (i < last) {
-        var from = onStem((GROUND - (y + 30)) / (GROUND - tipY));
-        fx = from.x + side * (37 + vary(index * 10 + i) * 5);
-        svg("path", {
-          d: "M" + from.x.toFixed(1) + " " + from.y.toFixed(1) + "Q" + (fx - side * 4).toFixed(1) + " " + (from.y - 4).toFixed(1) +
-            " " + fx.toFixed(1) + " " + y.toFixed(1),
-          pathLength: 1, class: "garden__stem garden__stem--branch"
-        }, stems);
-        drawLeaf(stems, from.x, from.y + 14, -side, 13 + vary(index + i * 3) * 5);
-      }
-      var place = svg("g", { transform: "translate(" + fx.toFixed(1) + " " + y.toFixed(1) + ")" }, group);
-      var flower = svg("g", {
-        class: "garden__flower", role: "button", tabindex: "-1", "aria-pressed": "false",
-        "aria-label": paper.title + ". " + (TYPES[paper.category] || "Paper") + ", " + paper.year + ". " + plant.label + "."
-      }, place);
-      flower.style.setProperty("--delay", (0.5 + i * 0.13 + index * 0.08).toFixed(2) + "s");
-      svg("circle", { r: 24, class: "garden__hit" }, flower);
-      svg("circle", { r: paper.category === "manuscripts" ? 28 : 21, class: "garden__ring" }, flower);
-      var bloom = svg("g", { class: "garden__bloom" }, flower);
-      var sway = svg("g", { class: "garden__sway" }, bloom);
-      sway.style.animationDelay = (-vary(index * 9 + i + 50) * 6).toFixed(2) + "s";
-      drawBloom(sway, plant, paper.category);
-      drawName(names, paper.label || "", fx, y, paper.category === "manuscripts" ? 23 : 16);
-      svg("title", {}, flower).textContent = paper.title + " (" + paper.year + ")";
-      flowers.push({ node: flower, paper: paper, plant: plant });
+    plants.forEach(function (plant, index) {
+      var own = papers.filter(function (paper) { return paper.plants.length === 1 && paper.plants[0] === index; });
+      var x = plantX(index);
+      if (own.length) place(own.pop(), x, TIP);
+      // Fill the side with fewer shared flowers first.
+      var side = sharedAfter(index - 1).length <= sharedAfter(index).length ? -1 : 1;
+      if (index === plants.length - 1) side = 1;
+      if (index === 0) side = -1;
+      var spots = own.length > 2 ? [[0, side], [0, -side], [1, side], [1, -side]] : [[0, side], [1, side]];
+      own.forEach(function (paper, i) {
+        if (!spots[i]) return noRoom(paper);
+        place(paper, x + spots[i][1] * 45, ROWS[spots[i][0]]);
+        taken[[spots[i][1] < 0 ? index - 1 : index, spots[i][0], spots[i][1]]] = true;
+      });
     });
-    group.appendChild(names); // above the flowers, so no name is covered
-    drawLabel(group, plant.label, "since " + papers[0].year, x);
+
+    plants.forEach(function (plant, index) {
+      var spots = [];
+      ROWS.forEach(function (height, row) {
+        var left = taken[[index, row, 1]]; // a flower of this plant
+        var right = taken[[index, row, -1]]; // a flower of the next plant
+        if (!left || !right) spots.push([left ? 122 : right ? 72 : 97, height]);
+      });
+      spots.push([97, BETWEEN_TIPS]);
+      sharedAfter(index).forEach(function (paper, i) {
+        if (!spots[i]) return noRoom(paper);
+        place(paper, plantX(index) + spots[i][0], spots[i][1]);
+      });
+    });
+    return places.sort(function (a, b) { return a.x - b.x || a.height - b.height; });
+  }
+
+  function noRoom(paper) { console.warn("The research garden has no room for: " + paper.title); }
+
+  function drawBranch(parent, x, place) {
+    var side = place.x > x ? 1 : -1;
+    var y = GROUND - place.height;
+    var d;
+    if (place.height === BETWEEN_TIPS) {
+      // Rise close to the stem, to stay above the names in the row below.
+      d = "M" + x + " " + (y + 58) + "C" + (x + side * 2) + " " + (y + 18) + " " + (x + side * 28) + " " + (y + 11) + " " + place.x + " " + (y + 5);
+    } else {
+      d = "M" + x + " " + (y + 28) + "Q" + (place.x - side * 6) + " " + (y + 24) + " " + place.x + " " + y;
+    }
+    svg("path", { d: d, pathLength: 1, class: "garden__stem garden__stem--branch" }, parent);
+  }
+
+  function drawFlower(parent, plants, place, index) {
+    var paper = place.paper;
+    var large = paper.category === "manuscripts";
+    var at = svg("g", { transform: "translate(" + place.x + " " + (GROUND - place.height) + ")" }, parent);
+    var flower = svg("g", {
+      class: "garden__flower", role: "button", tabindex: "-1", "aria-pressed": "false",
+      "aria-label": paper.title + ". " + (TYPES[paper.category] || "Paper") + ", " + paper.year + ". " + areaNames(plants) + "."
+    }, at);
+    setPetalColor(flower, plants[0]);
+    flower.style.setProperty("--delay", (0.5 + place.height / 300 + place.x / 1600).toFixed(2) + "s");
+    svg("circle", { r: 24, class: "garden__hit" }, flower);
+    svg("circle", { r: large ? 28 : 21, class: "garden__ring" }, flower);
+    var sway = svg("g", { class: "garden__sway" }, svg("g", { class: "garden__bloom" }, flower));
+    sway.style.animationDelay = (-vary(index + 50) * 6).toFixed(2) + "s";
+    if (plants.length === 2) drawSharedBloom(sway, plants, large);
+    else drawBloom(sway, plants[0], paper.category);
+    svg("title", {}, flower).textContent = paper.title + " (" + paper.year + ")";
+    return flower;
+  }
+
+  function areaNames(plants) { return plants.map(function (plant) { return plant.label; }).join(" + "); }
+
+  function setPetalColor(node, plant) {
+    node.style.setProperty("--night-petal", plant.color);
+    node.style.setProperty("--day-petal", plant.day_color || plant.color);
+  }
+
+  // The left half has the petals of the left plant, and the right half those of the right plant.
+  function drawSharedBloom(parent, plants, large) {
+    var radius = large ? 23 : 16.5;
+    plants.forEach(function (plant, side) {
+      var shape = PETALS[plant.petal] || PETALS.round;
+      var count = Math.max(2, Math.round(shape.count / 2));
+      var half = svg("g", {}, parent);
+      setPetalColor(half, plant);
+      for (var i = 0; i < count; i++) {
+        svg("path", {
+          d: shape.d, class: "garden__petal",
+          transform: "rotate(" + ((side ? 0 : 180) + (i + 0.5) * 180 / count).toFixed(1) + ") scale(" + radius + ")"
+        }, half);
+      }
+    });
+    svg("circle", { r: (radius * 0.27).toFixed(1), fill: "#fff4cf", stroke: "#b98a3a", "stroke-width": 0.8 }, parent);
+  }
+
+  function drawPlants(root, data) {
+    var stems = svg("g", {}, root);
+    var blooms = svg("g", {}, root);
+    var names = svg("g", {}, root); // above the flowers, so no name is covered
+    data.plants.forEach(function (plant, index) {
+      var x = plantX(index);
+      var years = data.papers.filter(function (paper) { return paper.plants.indexOf(index) > -1; }).map(function (paper) { return paper.year; });
+      if (!years.length) return;
+      svg("path", { d: "M" + x + " " + (GROUND + 3) + "V" + (GROUND - TIP), pathLength: 1, class: "garden__stem" }, stems);
+      drawLeaf(stems, x, GROUND - 30, index % 2 ? 1 : -1, 14);
+      drawLabel(names, plant.label, "since " + years.sort()[0], x);
+    });
+    return placePapers(data.plants, data.papers).map(function (place, i) {
+      var paper = place.paper;
+      var plants = paper.plants.map(function (index) { return data.plants[index]; });
+      paper.plants.forEach(function (index) {
+        if (plantX(index) !== place.x) drawBranch(stems, plantX(index), place);
+      });
+      drawName(names, paper.label || "", place.x, GROUND - place.height, paper.category === "manuscripts" ? 23 : 16);
+      return { node: drawFlower(blooms, plants, place, i), paper: paper, plants: plants };
+    });
   }
 
   function addAuthors(parent, authors) {
@@ -179,8 +252,8 @@
     var paper = item.paper;
     panel.textContent = "";
     panel.hidden = false;
-    panel.style.setProperty("--flower", item.plant.color);
-    html("p", "garden__meta", item.plant.label + " · " + (TYPES[paper.category] || "Paper") + " · " + paper.year, panel);
+    panel.style.setProperty("--flower", item.plants[0].color);
+    html("p", "garden__meta", areaNames(item.plants) + " · " + (TYPES[paper.category] || "Paper") + " · " + paper.year, panel);
     html("p", "garden__title", paper.title, panel);
     addAuthors(html("p", "garden__authors", "", panel), paper.authors || []);
     html("p", "garden__venue", paper.venue + (paper.note ? " (" + paper.note + ")" : ""), panel);
@@ -227,18 +300,22 @@
   function build(garden) {
     var data = JSON.parse(garden.querySelector(".garden__data").textContent);
     var panel = garden.querySelector(".garden__panel");
-    var width = PLANT_WIDTH * data.plants.length;
-    var flowers = [];
+    // `garden` is one plant key or a list of two; turn it into plant positions, left to right.
+    data.papers = data.papers.filter(function (paper) {
+      paper.plants = [].concat(paper.garden).map(function (key) {
+        return data.plants.findIndex(function (plant) { return plant.key === key; });
+      }).sort();
+      var valid = paper.plants[0] >= 0 && (paper.plants.length === 1 || (paper.plants.length === 2 && paper.plants[1] === paper.plants[0] + 1));
+      if (!valid) console.warn("Check the garden key of: " + paper.title);
+      return valid;
+    });
+    if (!data.papers.length) return;
     var root = svg("svg", {
-      viewBox: "0 0 " + width + " " + HEIGHT, role: "group",
+      viewBox: "0 0 " + WIDTH + " " + HEIGHT, role: "group",
       "aria-label": "Papers by research area. Use the arrow keys to move between flowers and Enter to open one."
     });
-    window.GardenScene.drawBack(root, width, GROUND, HEIGHT);
-    data.plants.forEach(function (plant, i) {
-      var papers = data.papers.filter(function (paper) { return paper.garden === plant.key; });
-      if (papers.length) drawPlant(root, plant, papers, i, flowers);
-    });
-    if (!flowers.length) return;
+    window.GardenScene.drawBack(root, WIDTH, GROUND, HEIGHT);
+    var flowers = drawPlants(root, data);
     window.GardenScene.drawFront(root, GROUND, garden.dataset.cheese);
     addControls(garden);
 

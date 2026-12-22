@@ -3,9 +3,8 @@ permalink: /research/
 title: "Research"
 description: "Research projects by Xiayu (Summer) Zhao: roof-defect detection, hexapod roof inspection, soft drone landing, and language-guided robot navigation."
 author_profile: true
+garden_top: true
 ---
-
-{% include research-garden.html %}
 
 I study how robots can inspect infrastructure autonomously. My dissertation is *Endowing Aerial Robots with Ground Mobility and Multimodal Perception for Autonomous Roof Inspection in Construction*.
 

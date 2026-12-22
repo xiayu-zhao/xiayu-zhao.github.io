@@ -1,6 +1,7 @@
 # Plants in the research garden (_includes/research-garden.html), left to right.
-# A paper joins a plant through `garden: <key>` in its _publications front matter.
-# color is used at night and day_color in sunlight.
+# A paper joins a plant through `garden: <key>` in its _publications front matter, or
+# `garden: [<key>, <key>]` for a flower shared by two plants that are next to each other here.
+# color is used in Night mode and day_color in Sunny mode.
 # petal: daisy, round, star, cosmos or poppy.
 - key: inspection
   label: Inspection robots
@@ -14,18 +15,18 @@
   color: "#8fcdf3"
   day_color: "#4a9fe0"
   center: "#f7e3a1"
-- key: ai
-  label: AI and language models
-  petal: star
-  color: "#f5c462"
-  day_color: "#f5b22e"
-  center: "#a8552f"
 - key: humans
   label: Humanoids and workers
   petal: cosmos
   color: "#f2a0b0"
   day_color: "#ec7f97"
   center: "#f6dc8c"
+- key: ai
+  label: AI and language models
+  petal: star
+  color: "#f5c462"
+  day_color: "#f5b22e"
+  center: "#a8552f"
 - key: fabrication
   label: Digital fabrication
   petal: poppy
