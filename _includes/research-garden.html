@@ -11,11 +11,12 @@
 <div class="garden__key" hidden>
 <span>Large flower: journal</span><span>Small flower: conference or book chapter</span><span>Bud: preprint</span><span>Two colors: two areas</span><span>Orange cat: <a href="{{ '/my-life/cat/' | relative_url }}">Cheese</a></span>
 </div>
-<div class="garden__panel" aria-live="polite" hidden></div>
+<dialog class="garden__popup" aria-label="Paper details"><button type="button" class="garden__close" aria-label="Close" autofocus>×</button><div class="garden__popup-body"></div></dialog>
+<template class="garden__cards">{% for p in garden_papers %}{% include paper-card.html paper=p %}{% endfor %}</template>
 <noscript><p>The garden needs JavaScript. See the <a href="{{ '/publications/' | relative_url }}">list of publications</a>.</p></noscript>
 <script type="application/json" class="garden__data">
 {"plants": {{ site.data.garden | jsonify }},
-"papers": [{% for p in garden_papers %}{"garden": {{ p.garden | jsonify }}, "label": {{ p.garden_label | jsonify }}, "title": {{ p.title | jsonify }}, "category": {{ p.category | jsonify }}, "year": {{ p.date | date: "%Y" | jsonify }}, "venue": {{ p.venue | jsonify }}, "authors": {{ p.authors | jsonify }}, "summary": {{ p.excerpt | strip_html | strip | jsonify }}, "note": {{ p.cv_note | jsonify }}, "paper": {{ p.paperurl | jsonify }}, "page": {{ p.url | relative_url | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}
+"papers": [{% for p in garden_papers %}{"garden": {{ p.garden | jsonify }}, "label": {{ p.garden_label | jsonify }}, "title": {{ p.title | jsonify }}, "category": {{ p.category | jsonify }}, "year": {{ p.date | date: "%Y" | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}
 </script>
 <script src="{{ '/assets/js/garden-scene.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/research-garden.js' | relative_url }}" defer></script>
