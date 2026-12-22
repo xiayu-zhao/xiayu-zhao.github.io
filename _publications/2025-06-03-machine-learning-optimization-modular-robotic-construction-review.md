@@ -2,7 +2,7 @@
 title: 'Machine Learning-Based Optimization for Modular Robotic Systems in Construction: A Review'
 collection: publications
 category: conferences
-garden: [ai, fabrication]
+garden: [fabrication, ai]
 garden_label: 'Modular|robotics'
 figure: /images/papers/modular-robotics-review.jpg
 figure_alt: 'Diagram of deep reinforcement learning for modular robots, with agent, condition, reward, action, and environment'
