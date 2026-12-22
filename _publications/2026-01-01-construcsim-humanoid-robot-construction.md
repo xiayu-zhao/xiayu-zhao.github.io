@@ -1,5 +1,8 @@
 ---
 collection: publications
+figure: /images/papers/construcsim.jpg
+figure_alt: 'Diagram of the ConstrucSim platform: simulated site and humanoid robot, control policies, and logged metrics'
+figure_license: © ASCE
 permalink: /publication/2026-01-01-construcsim-humanoid-robot-construction
 excerpt: A reproducible construction simulation platform for dexterous humanoid robot perception, planning, and
   contact.

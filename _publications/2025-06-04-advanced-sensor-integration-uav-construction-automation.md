@@ -4,6 +4,8 @@ collection: publications
 category: conferences
 garden: aerial
 garden_label: 'Flight|control'
+figure: /images/papers/sensor-integration-flight-control.jpg
+figure_alt: 'Diagram of multi-sensor localization and mapping linked to reinforcement-learning stability control'
 permalink: /publication/2025-06-04-advanced-sensor-integration-uav-construction-automation
 excerpt: Advanced sensor integration improves flight control for UAV-based construction automation.
 date: '2025-07-01'

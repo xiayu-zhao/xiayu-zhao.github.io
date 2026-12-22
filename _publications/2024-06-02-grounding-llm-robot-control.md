@@ -4,6 +4,9 @@ collection: publications
 category: conferences
 garden: [humans, ai]
 garden_label: 'LLM robot|control'
+figure: /images/papers/llm-robot-control.jpg
+figure_alt: 'A worker gives spoken instructions to a robot arm, and the two assemble a wooden window frame in three steps'
+figure_license: © ASCE
 permalink: /publication/2024-06-02-grounding-llm-robot-control
 excerpt: Large language models translate natural-language commands into robot actions, making human–robot collaboration
   in construction more intuitive and accessible.

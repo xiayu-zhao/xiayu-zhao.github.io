@@ -4,6 +4,9 @@ collection: publications
 category: conferences
 garden: [inspection, aerial]
 garden_label: 'Hybrid|UAV-UGV'
+figure: /images/papers/hybrid-uav-ugv.jpg
+figure_alt: 'A drone that docks with wheeled, tracked, or multi-legged ground modules, and a simulated mapping test'
+figure_license: © ASCE
 permalink: /publication/2026-01-01-hybrid-uav-ugv-interchangeable-ground-modules
 excerpt: A hybrid UAV–UGV uses interchangeable ground modules for robust inspection across construction-site terrains.
 date: '2026-01-01'

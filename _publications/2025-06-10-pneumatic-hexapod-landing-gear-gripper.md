@@ -1,5 +1,10 @@
 ---
 collection: publications
+figure: /images/papers/pneumatic-landing-gear.jpg
+figure_alt: 'Drone with six soft pneumatic legs, shown in flying, gripping, and landing modes, and an exploded view of its parts'
+figure_license: © Springer Nature
+highlights:
+- '**Drop tests:** 68% lower impact force than rigid gear, with 15 kPa peak pressure.'
 permalink: /publication/2025-06-10-pneumatic-hexapod-landing-gear-gripper
 excerpt: Pneumatic sensors integrated with hexapod landing gear and a gripper enable gentle drone contact with building
   envelopes and energy assets.

@@ -4,6 +4,9 @@ collection: publications
 category: books
 garden: humans
 garden_label: 'Humanoid|balancing'
+figure: /images/papers/humanoid-balancing.jpg
+figure_alt: 'Diagram of humanoid balance control on floors with changing friction and uneven surfaces'
+figure_license: © ASCE
 permalink: /publication/2026-06-01-disturbance-resilient-humanoid-balancing
 excerpt: Whole-body balance control keeps humanoid robots stable on slippery, uneven construction floors.
 date: '2026-06-01'

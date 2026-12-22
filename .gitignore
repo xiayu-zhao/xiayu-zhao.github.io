@@ -21,3 +21,7 @@ package-lock.json
 
 # Ignore files created by MacOS
 .DS_Store
+
+
+# Publisher PDFs of the papers. The repository is public, so keep them out of it.
+cv_sources/paper_files/

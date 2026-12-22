@@ -4,6 +4,9 @@ collection: publications
 category: conferences
 garden: aerial
 garden_label: 'Payload|stability'
+figure: /images/papers/uav-payload-stability.jpg
+figure_alt: 'Diagram of drone load sensing linked to reinforcement learning and model predictive control of motor thrust'
+figure_license: © ASCE
 permalink: /publication/2026-01-02-dynamic-robotic-control-uav-stability-rotatory-payload
 excerpt: Dynamic robotic control maintains UAV stability with rotatory payloads in construction and inspection.
 date: '2026-01-01'

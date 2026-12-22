@@ -4,6 +4,9 @@ collection: publications
 category: conferences
 garden: fabrication
 garden_label: 'Weathered|rock'
+figure: /images/papers/weathered-rock-simulation.jpg
+figure_alt: 'Input mesh, simulated weathering, and the resulting building design and renderings'
+figure_license: CC BY 4.0
 permalink: /publication/2022-07-01-simulation-algorithm-weathered-rock
 excerpt: Simulation of weathered rock morphology and optimization algorithms that translate natural processes into
   architectural forms.

@@ -5,6 +5,9 @@ collection: publications
 category: conferences
 garden: [humans, ai]
 garden_label: 'Heat|strain'
+figure: /images/papers/heat-strain-prediction.jpg
+figure_alt: 'Experiment setup: material handling task in an environmental chamber, heat-strain survey, and wristband sensor'
+figure_license: © ASCE
 permalink: /publication/2024-06-03-heat-strain-prediction-construction
 excerpt: Transfer learning addresses individual variability to improve heat-strain prediction across construction
   workers and environmental conditions.

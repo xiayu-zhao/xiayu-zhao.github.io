@@ -5,6 +5,9 @@ collection: publications
 category: conferences
 garden: humans
 garden_label: 'Exoskeleton|cost'
+figure: /images/papers/exoskeleton-metabolic-cost.jpg
+figure_alt: 'Experiment setup: a participant carries loads with and without a back-support exoskeleton while wearing a portable calorimeter'
+figure_license: © ASCE
 permalink: /publication/2024-06-04-exoskeleton-metabolic-cost
 excerpt: An investigation of exoskeleton effects on metabolic cost during repetitive construction tasks, examining
   physiological impacts and ergonomic benefits and limitations.

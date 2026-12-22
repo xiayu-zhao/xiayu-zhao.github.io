@@ -1,0 +1,38 @@
+{%- comment -%}
+Papers as cards, grouped by the research areas in _data/garden.yml, newest first.
+A paper shared by two areas is listed under the first one. Cards slide in on scroll (assets/js/paper-cards.js).
+{%- endcomment -%}
+{% assign types = "manuscripts:Journal article,conferences:Conference paper,books:Book chapter,preprints:Preprint" | split: "," %}
+{% assign papers = site.publications | where_exp: "p", "p.garden" | sort: "date" | reverse %}
+<nav class="paper-areas" aria-label="Research areas">
+{% for area in site.data.garden %}<a href="#{{ area.label | slugify }}">{{ area.label }}</a>{% endfor %}
+</nav>
+<div class="paper-cards">
+{% for area in site.data.garden %}
+<h2 id="{{ area.label | slugify }}">{{ area.label }}</h2>
+{{ area.intro | markdownify }}
+<ul class="paper-list" style="--area: {{ area.color }}">
+{% for paper in papers %}
+{% assign keys = paper.garden | join: "," | split: "," %}
+{% if keys[0] == area.key %}
+{% for type in types %}{% assign pair = type | split: ":" %}{% if pair[0] == paper.category %}{% assign label = pair[1] %}{% endif %}{% endfor %}
+<li class="paper-slot"{% if paper.research_anchor %} id="{{ paper.research_anchor }}"{% endif %}>
+<article class="paper-card">
+<div class="paper-card__figure{% if paper.figure contains '.svg' %} paper-card__figure--drawn{% endif %}"><img src="{{ paper.figure | relative_url }}" alt="{{ paper.figure_alt | escape }}" loading="lazy" decoding="async"></div>
+<div class="paper-card__text">
+<p class="paper-card__meta">{{ label }} · {{ paper.date | date: "%Y" }}{% if keys[1] %}{% assign second = site.data.garden | where: "key", keys[1] | first %} · also {{ second.label }}{% endif %}</p>
+<h3 class="paper-card__title"><a href="{{ paper.paperurl | default: paper.url | relative_url }}">{{ paper.title }}</a></h3>
+<p class="paper-card__authors">{% for name in paper.authors %}{% if paper.authors.size > 8 and forloop.index > 5 %}, et al.{% break %}{% endif %}{% unless forloop.first %}, {% endunless %}{% if name == "Xiayu Zhao" %}<strong>{{ name }}</strong>{% else %}{{ name }}{% endif %}{% endfor %}{% if paper.cv_note %} ({{ paper.cv_note | downcase }}){% endif %}</p>
+<p class="paper-card__venue">{{ paper.venue }}</p>
+<p>{{ paper.excerpt | strip_html | strip }}</p>
+{% if paper.highlights %}<ul class="paper-card__results">{% for item in paper.highlights %}<li>{{ item | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>{% endfor %}</ul>{% endif %}
+<p class="publication-links">{% if paper.paperurl %}<a href="{{ paper.paperurl }}">{% if paper.paperurl contains "scholar.google" %}Google Scholar{% else %}Paper{% endif %}<span class="sr-only">: {{ paper.title }}</span></a>{% endif %}<a href="{{ paper.url | relative_url }}">Citation<span class="sr-only">: {{ paper.title }}</span></a>{% if paper.figure_license %}<span class="paper-card__license">Figure: {{ paper.figure_license }}</span>{% endif %}</p>
+</div>
+</article>
+</li>
+{% endif %}
+{% endfor %}
+</ul>
+{% endfor %}
+</div>
+<script src="{{ '/assets/js/paper-cards.js' | relative_url }}" defer></script>
