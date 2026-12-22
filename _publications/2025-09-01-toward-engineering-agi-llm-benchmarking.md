@@ -5,12 +5,13 @@ category: conferences
 permalink: /publication/2025-09-01-toward-engineering-agi-llm-benchmarking
 excerpt: Benchmarks of large language models’ engineering design capabilities toward engineering artificial general
   intelligence.
-date: '2026-04-23'
-venue: Advances in Neural Information Processing Systems
+date: '2025-12-01'
+venue: Advances in Neural Information Processing Systems (NeurIPS 2025), Datasets and Benchmarks Track
+cv_note: Core Contributor
 paperurl: https://proceedings.neurips.cc/paper_files/paper/2025/hash/664f777548205fb6e0cbb0965e8d2e16-Abstract-Datasets_and_Benchmarks_Track.html
-citation: 'Guo, X., Li, Y., Kong, X., Jiang, Y., Zhao, X., Gong, Z., Zhang, Y., Li, D., et al. (2026). &quot;Toward
+citation: 'Guo, X., Li, Y., Kong, X., Jiang, Y., Zhao, X., Gong, Z., Zhang, Y., Li, D., et al. (2025). &quot;Toward
   engineering AGI: Benchmarking the engineering design capabilities of LLMs.&quot; <i>Advances in Neural Information
-  Processing Systems</i>, 38.'
+  Processing Systems (NeurIPS 2025), Datasets and Benchmarks Track</i>. (Core Contributor)'
 authors:
 - Xingang Guo
 - Yaxin Li
@@ -77,10 +78,10 @@ authors:
 - Mahdi Namazifar
 - Huan Zhang
 - Bin Hu
-publication_date: 2026/4/23
-date_precision: day
+publication_date: 2025/12
+date_precision: month
 pages: ''
-volume: '38'
+volume: ''
 issue: ''
 scholar_id: Y0pCki6q_DkC
 scholarurl: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=a1trBDoAAAAJ&citation_for_view=a1trBDoAAAAJ:Y0pCki6q_DkC
