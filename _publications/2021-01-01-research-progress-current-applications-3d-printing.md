@@ -5,6 +5,7 @@ excerpt: A review of research progress and current applications of 3D printing c
 title: Research Progress and Current Applications of 3D Printing Construction Technology
 category: manuscripts
 garden: fabrication
+garden_label: '3D printing|review'
 date: '2021-01-01'
 venue: Chinese & Overseas Architecture
 citation: Zhao, X., Xu, W. (2021). &quot;Research Progress and Current Applications of 3D Printing Construction

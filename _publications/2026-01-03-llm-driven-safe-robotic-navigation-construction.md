@@ -4,6 +4,7 @@ title: 'LLM-Driven Safe Robotic Navigation in Construction Sites: A Prompt Engin
 collection: publications
 category: conferences
 garden: ai
+garden_label: 'LLM-driven|navigation'
 permalink: /publication/2026-01-03-llm-driven-safe-robotic-navigation-construction
 excerpt: An LLM-driven framework combines prompt engineering and terrain-adaptive path planning for safe construction-site
   navigation.

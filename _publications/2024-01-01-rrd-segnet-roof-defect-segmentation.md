@@ -3,6 +3,7 @@ title: A computational method for real-time roof defect segmentation in robotic 
 collection: publications
 category: manuscripts
 garden: inspection
+garden_label: 'RRD-|SegNet'
 permalink: /publication/2024-01-01-rrd-segnet-roof-defect-segmentation
 excerpt: RRD-SegNet uses deep learning for real-time roof defect detection and segmentation, improving the efficiency
   and accuracy of robotic inspection.

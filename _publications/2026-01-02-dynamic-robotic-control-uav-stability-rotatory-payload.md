@@ -3,6 +3,7 @@ title: Dynamic Robotic Control Strategies for UAV Stability with Rotatory Payloa
 collection: publications
 category: conferences
 garden: aerial
+garden_label: 'Payload|stability'
 permalink: /publication/2026-01-02-dynamic-robotic-control-uav-stability-rotatory-payload
 excerpt: Dynamic robotic control maintains UAV stability with rotatory payloads in construction and inspection.
 date: '2026-01-01'

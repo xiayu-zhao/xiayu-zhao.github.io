@@ -162,6 +162,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .garden__leaf { fill: #5fa57f; }
 .garden__petal { stroke: rgba(24, 33, 71, 0.35); stroke-width: 0.045; }
 .garden__label { fill: #e6eef5; font-family: $main-font; font-size: 16px; font-weight: 700; text-anchor: middle; }
+.garden__since { fill: #a9bfcf; font-size: 14px; font-weight: 500; }
+.garden__name { fill: #e6eef5; font-family: $main-font; font-size: 14px; font-weight: 700; text-anchor: middle; pointer-events: none; paint-order: stroke; stroke: #202b57; stroke-width: 3px; stroke-linejoin: round; }
+.garden__sway { animation: garden-sway 6s ease-in-out infinite alternate; }
+@keyframes garden-sway { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
 .garden__flower { cursor: pointer; outline: none; }
 .garden__hit { fill: transparent; }
 .garden__ring { fill: rgba(255, 255, 255, 0.1); stroke: #fff; stroke-width: 1.6; opacity: 0; }
@@ -169,10 +173,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .garden__bloom { transition: transform 0.2s ease; }
 .garden__flower:hover .garden__bloom { transform: scale(1.18); }
 .garden--seed .garden__stem { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.garden--seed .garden__leaf, .garden--seed .garden__bloom { opacity: 0; }
+.garden--seed .garden__leaf, .garden--seed .garden__bloom, .garden--seed .garden__name { opacity: 0; }
 .garden--grow .garden__stem { stroke-dashoffset: 0; transition: stroke-dashoffset 1.1s ease-out; }
 .garden--grow .garden__stem--branch { transition-delay: 0.35s; }
-.garden--grow .garden__leaf { opacity: 1; transition: opacity 0.6s ease 0.8s; }
+.garden--grow .garden__leaf, .garden--grow .garden__name { opacity: 1; transition: opacity 0.6s ease 0.8s; }
 .garden--grow .garden__bloom { opacity: 1; animation: garden-bloom 0.5s ease-out var(--delay, 0s) backwards; }
 @keyframes garden-bloom { from { opacity: 0; transform: scale(0); } }
 .garden__key { display: flex; flex-wrap: wrap; gap: 0.1rem 1.3rem; margin: 0.6rem 0; font-size: 0.85rem; color: var(--global-text-color-light); }

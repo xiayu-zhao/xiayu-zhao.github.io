@@ -4,10 +4,10 @@
   "use strict";
 
   var NS = "http://www.w3.org/2000/svg";
-  var PLANT_WIDTH = 150;
-  var GROUND = 408;
-  var HEIGHT = 470;
-  var STEP = 50;
+  var PLANT_WIDTH = 152;
+  var GROUND = 452;
+  var HEIGHT = 534;
+  var STEP = 54;
   var TYPES = {
     manuscripts: "Journal article",
     conferences: "Conference paper",
@@ -54,7 +54,7 @@
     }
     svg("path", { d: "M" + (width - 52) + " 30a24 24 0 1 0 20 38a20 20 0 0 1 -20 -38Z", class: "garden__moon" }, root);
     svg("path", {
-      d: "M0 366Q" + width * 0.2 + " 318 " + width * 0.45 + " 360T" + width + " 338V" + HEIGHT + "H0Z",
+      d: "M0 " + (GROUND - 42) + "Q" + width * 0.2 + " " + (GROUND - 90) + " " + width * 0.45 + " " + (GROUND - 48) + "T" + width + " " + (GROUND - 70) + "V" + HEIGHT + "H0Z",
       class: "garden__hill"
     }, root);
     svg("path", {
@@ -106,7 +106,17 @@
     svg("circle", { r: (radius * shape.core * (large ? 0.9 : 1)).toFixed(1), fill: plant.center }, parent);
   }
 
-  function drawLabel(parent, text, x) {
+  // Short paper name above its flower. "|" in garden_label starts a new line.
+  function drawName(parent, text, x, y, radius) {
+    var lines = text.split("|");
+    lines.forEach(function (line, i) {
+      svg("text", {
+        x: x.toFixed(1), y: (y - radius - 6 - (lines.length - 1 - i) * 13).toFixed(1), class: "garden__name", "aria-hidden": "true"
+      }, parent).textContent = line;
+    });
+  }
+
+  function drawLabel(parent, text, since, x) {
     var words = text.split(" ");
     var lines = [""];
     words.forEach(function (word) {
@@ -118,6 +128,7 @@
     lines.forEach(function (line, i) {
       svg("tspan", { x: x, dy: i ? 17 : 0 }, node).textContent = line;
     });
+    svg("tspan", { x: x, dy: 17, class: "garden__since" }, node).textContent = since;
   }
 
   function drawPlant(root, plant, papers, index, flowers) {
@@ -127,7 +138,7 @@
     var last = papers.length - 1;
     var base = GROUND - 66 - vary(index + 7) * 14;
     var tipY = base - last * STEP;
-    var lean = (vary(index + 21) - 0.5) * 22;
+    var lean = (vary(index + 21) - 0.5) * 10;
 
     // The main stem is a quadratic curve; branches start from points on it.
     var bendX = x - lean;
@@ -145,18 +156,18 @@
     }, stems);
 
     papers.forEach(function (paper, i) {
-      var side = (i + index) % 2 ? 1 : -1;
+      var side = i % 2 ? 1 : -1; // same on every plant, so neighbours do not collide
       var y = base - i * STEP;
       var fx = tipX;
       if (i < last) {
         var from = onStem((GROUND - (y + 30)) / (GROUND - tipY));
-        fx = from.x + side * (37 + vary(index * 10 + i) * 9);
+        fx = from.x + side * (37 + vary(index * 10 + i) * 5);
         svg("path", {
           d: "M" + from.x.toFixed(1) + " " + from.y.toFixed(1) + "Q" + (fx - side * 4).toFixed(1) + " " + (from.y - 4).toFixed(1) +
             " " + fx.toFixed(1) + " " + y.toFixed(1),
           pathLength: 1, class: "garden__stem garden__stem--branch"
         }, stems);
-        drawLeaf(stems, from.x, from.y - 4, -side, 15 + vary(index + i * 3) * 5);
+        drawLeaf(stems, from.x, from.y + 14, -side, 13 + vary(index + i * 3) * 5);
       }
       var place = svg("g", { transform: "translate(" + fx.toFixed(1) + " " + y.toFixed(1) + ")" }, group);
       var flower = svg("g", {
@@ -167,11 +178,14 @@
       svg("circle", { r: 24, class: "garden__hit" }, flower);
       svg("circle", { r: paper.category === "manuscripts" ? 28 : 21, class: "garden__ring" }, flower);
       var bloom = svg("g", { class: "garden__bloom" }, flower);
-      drawBloom(bloom, plant, paper.category);
+      var sway = svg("g", { class: "garden__sway" }, bloom);
+      sway.style.animationDelay = (-vary(index * 9 + i + 50) * 6).toFixed(2) + "s";
+      drawBloom(sway, plant, paper.category);
+      drawName(group, paper.label || "", fx, y, paper.category === "manuscripts" ? 23 : 16);
       svg("title", {}, flower).textContent = paper.title + " (" + paper.year + ")";
       flowers.push({ node: flower, paper: paper, plant: plant });
     });
-    drawLabel(group, plant.label, x);
+    drawLabel(group, plant.label, "since " + papers[0].year, x);
   }
 
   function addAuthors(parent, authors) {

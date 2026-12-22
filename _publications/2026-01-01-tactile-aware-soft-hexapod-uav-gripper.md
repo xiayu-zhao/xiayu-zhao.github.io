@@ -5,6 +5,7 @@ excerpt: A tactile-aware soft hexapod UAV gripper for multimodal aerial manipula
 title: Tactile-Aware Soft Hexapod UAV Gripper for Multi-Modal Aerial Manipulation in Construction
 category: conferences
 garden: aerial
+garden_label: 'Tactile|gripper'
 date: '2026-01-01'
 venue: Construction Research Congress 2026
 citation: Zhao, X., Liu, Y., Driggs-Campbell, K., Jebelli, H. (2026). &quot;Tactile-Aware Soft Hexapod UAV Gripper

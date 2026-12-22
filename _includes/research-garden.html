@@ -7,10 +7,10 @@
 </div>
 <div class="garden__panel" aria-live="polite" hidden></div>
 <noscript><p>The garden needs JavaScript. See the <a href="{{ '/publications/' | relative_url }}">list of publications</a>.</p></noscript>
-<p class="garden__credit">Inspired by <a href="https://ladypary.github.io/">Parisa Rabbani's</a> research garden.</p>
+<p class="garden__credit">Inspired by the research gardens of <a href="https://ladypary.github.io/">Parisa Rabbani</a> and <a href="https://tingofurro.github.io/">Philippe Laban</a>.</p>
 <script type="application/json" class="garden__data">
 {"plants": {{ site.data.garden | jsonify }},
-"papers": [{% for p in garden_papers %}{"garden": {{ p.garden | jsonify }}, "title": {{ p.title | jsonify }}, "category": {{ p.category | jsonify }}, "year": {{ p.date | date: "%Y" | jsonify }}, "venue": {{ p.venue | jsonify }}, "authors": {{ p.authors | jsonify }}, "summary": {{ p.excerpt | strip_html | strip | jsonify }}, "note": {{ p.cv_note | jsonify }}, "paper": {{ p.paperurl | jsonify }}, "page": {{ p.url | relative_url | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}
+"papers": [{% for p in garden_papers %}{"garden": {{ p.garden | jsonify }}, "label": {{ p.garden_label | jsonify }}, "title": {{ p.title | jsonify }}, "category": {{ p.category | jsonify }}, "year": {{ p.date | date: "%Y" | jsonify }}, "venue": {{ p.venue | jsonify }}, "authors": {{ p.authors | jsonify }}, "summary": {{ p.excerpt | strip_html | strip | jsonify }}, "note": {{ p.cv_note | jsonify }}, "paper": {{ p.paperurl | jsonify }}, "page": {{ p.url | relative_url | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}
 </script>
 <script src="{{ '/assets/js/research-garden.js' | relative_url }}" defer></script>
 </section>

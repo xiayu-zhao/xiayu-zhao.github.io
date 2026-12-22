@@ -3,6 +3,7 @@ title: 'Toward engineering AGI: Benchmarking the engineering design capabilities
 collection: publications
 category: conferences
 garden: ai
+garden_label: 'Engineering|benchmark'
 permalink: /publication/2025-09-01-toward-engineering-agi-llm-benchmarking
 excerpt: Benchmarks of large language models’ engineering design capabilities toward engineering artificial general
   intelligence.

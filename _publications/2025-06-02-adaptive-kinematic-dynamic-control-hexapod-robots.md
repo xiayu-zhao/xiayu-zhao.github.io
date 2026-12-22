@@ -3,6 +3,7 @@ title: Adaptive kinematic and dynamic control for hexapod robots in complex cons
 collection: publications
 category: conferences
 garden: inspection
+garden_label: 'Hexapod|control'
 permalink: /publication/2025-06-02-adaptive-kinematic-dynamic-control-hexapod-robots
 excerpt: Adaptive kinematic and dynamic control enables reliable hexapod operation in complex construction environments.
 date: '2025-01-01'

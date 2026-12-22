@@ -3,6 +3,7 @@ title: Hybrid UAV-UGV System with Interchangeable Ground Modules for Multi-Terra
 collection: publications
 category: conferences
 garden: inspection
+garden_label: 'Hybrid|UAV-UGV'
 permalink: /publication/2026-01-01-hybrid-uav-ugv-interchangeable-ground-modules
 excerpt: A hybrid UAV–UGV uses interchangeable ground modules for robust inspection across construction-site terrains.
 date: '2026-01-01'

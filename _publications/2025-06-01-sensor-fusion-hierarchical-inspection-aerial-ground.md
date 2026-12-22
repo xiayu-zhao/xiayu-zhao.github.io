@@ -3,6 +3,7 @@ title: Sensor Fusion and Hierarchical Inspection Strategy for Aerial-Ground Mult
 collection: publications
 category: conferences
 garden: inspection
+garden_label: 'Sensor|fusion'
 permalink: /publication/2025-06-01-sensor-fusion-hierarchical-inspection-aerial-ground
 excerpt: Sensor fusion and a hierarchical inspection strategy coordinate aerial–ground robot teams for construction
   and inspection.

@@ -7,6 +7,7 @@ title: A soft pneumatic UAV landing and perception platform for gentle contact-b
   visual-tactile-spatial multimodal sensing
 category: manuscripts
 garden: aerial
+garden_label: 'Soft landing|platform'
 date: '2026-05-27'
 venue: Computer-Aided Civil and Infrastructure Engineering
 citation: Zhao, X., Liu, Y., Jebelli, H. (2026). &quot;A soft pneumatic UAV landing and perception platform for

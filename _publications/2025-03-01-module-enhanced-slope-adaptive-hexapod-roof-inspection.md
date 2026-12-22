@@ -3,6 +3,7 @@ title: Module-Enhanced Slope-Adaptive and Hazard-Aware Hexapod Robotic System fo
 collection: publications
 category: manuscripts
 garden: inspection
+garden_label: 'SaHa|hexapod'
 permalink: /publication/2025-03-01-module-enhanced-slope-adaptive-hexapod-roof-inspection
 excerpt: A module-enhanced hexapod combines slope adaptation and hazard awareness for safe, reliable roof inspection.
 date: '2025-12-31'
