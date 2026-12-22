@@ -263,14 +263,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .garden--grow .garden__leaf, .garden--grow .garden__name { opacity: 1; transition: opacity 0.6s ease 0.8s; }
 .garden--grow .garden__bloom { opacity: 1; animation: garden-bloom 0.5s ease-out var(--delay, 0s) backwards; }
 @keyframes garden-bloom { from { opacity: 0; transform: scale(0); } }
-.garden__key { display: flex; flex-wrap: wrap; gap: 0.1rem 1.3rem; margin: 0.6rem 0; font-size: 0.85rem; color: var(--global-text-color-light); }
+.garden__key { display: flex; flex-wrap: wrap; gap: 0.1rem 1.3rem; margin: 0.6rem 0; font-size: 0.78rem; color: var(--global-text-color-light); }
 .garden__key[hidden], .garden__panel[hidden] { display: none; }
 .garden__panel { margin: 0.9rem 0; padding: 1rem 1.2rem 0.6rem; border: 1px solid var(--global-border-color); border-top: 3px solid var(--flower, var(--theme-accent)); border-radius: 6px; }
 .garden__meta, .garden__venue { font-size: 0.87rem; color: var(--global-text-color-light); }
 .garden__venue { font-style: italic; }
 .garden__title { font-weight: 700; color: var(--theme-heading); line-height: 1.45; }
 .garden__authors, .garden__summary { font-size: 0.93rem; }
-.garden__credit { font-size: 0.85rem; color: var(--global-text-color-light); }
 
 /* My Life preview cards (cat album, Dear Z.) */
 .life-card {
