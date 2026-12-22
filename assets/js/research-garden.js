@@ -120,14 +120,19 @@
     function sharedAfter(index) {
       return papers.filter(function (paper) { return paper.plants.length === 2 && paper.plants[0] === index; });
     }
+    function ownPapers(index) {
+      return papers.filter(function (paper) { return paper.plants.length === 1 && paper.plants[0] === index; });
+    }
     function place(paper, x, height) { places.push({ paper: paper, x: x, height: height }); }
 
     plants.forEach(function (plant, index) {
-      var own = papers.filter(function (paper) { return paper.plants.length === 1 && paper.plants[0] === index; });
+      var own = ownPapers(index);
       var x = plantX(index);
       if (own.length) place(own.pop(), x, TIP);
-      // Fill the side with fewer shared flowers first.
-      var side = sharedAfter(index - 1).length <= sharedAfter(index).length ? -1 : 1;
+      // Fill the side with fewer other flowers first.
+      var left = sharedAfter(index - 1).length + ownPapers(index - 1).length;
+      var right = sharedAfter(index).length + ownPapers(index + 1).length;
+      var side = left <= right ? -1 : 1;
       if (index === plants.length - 1) side = 1;
       if (index === 0) side = -1;
       var spots = own.length > 2 ? [[0, side], [0, -side], [1, side], [1, -side]] : [[0, side], [1, side]];
