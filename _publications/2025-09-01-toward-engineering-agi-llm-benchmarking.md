@@ -4,6 +4,8 @@ collection: publications
 category: conferences
 garden: ai
 garden_label: 'Engineering|benchmark'
+figure: /images/papers/engdesign-benchmark.jpg
+figure_alt: 'Comparison of question-answering benchmarks with the EngDesign design-task benchmark'
 permalink: /publication/2025-09-01-toward-engineering-agi-llm-benchmarking
 excerpt: Benchmarks of large language models’ engineering design capabilities toward engineering artificial general
   intelligence.

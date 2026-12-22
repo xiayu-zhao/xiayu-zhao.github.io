@@ -4,6 +4,8 @@ collection: publications
 category: conferences
 garden: inspection
 garden_label: 'Hexapod|control'
+figure: /images/papers/hexapod-kinematic-control.jpg
+figure_alt: 'Joints and coordinate frames of the hexapod robot and one of its legs'
 permalink: /publication/2025-06-02-adaptive-kinematic-dynamic-control-hexapod-robots
 excerpt: Adaptive kinematic and dynamic control enables reliable hexapod operation in complex construction environments.
 date: '2025-01-01'

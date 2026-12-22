@@ -2,33 +2,39 @@
 # A paper joins a plant through `garden: <key>` in its _publications front matter, or
 # `garden: [<key>, <key>]` for a flower shared by two plants that are next to each other here.
 # color is used in Night mode and day_color in Sunny mode.
+# intro is the text above the area's papers on the Research page.
 # petal: daisy, round, star, cosmos or poppy.
 - key: inspection
   label: Inspection robots
+  intro: "Robots that find roof defects and move safely on sloped surfaces."
   petal: daisy
   color: "#f3efe0"
   day_color: "#fefcf5"
   center: "#e9b949"
 - key: aerial
   label: Aerial robots
+  intro: "Drones that land gently, make contact, and stay stable while they work."
   petal: round
   color: "#8fcdf3"
   day_color: "#599dd1"
   center: "#f7e3a1"
 - key: humans
   label: Humanoids and workers
+  intro: "Humanoid robots for construction sites, and technology that protects workers."
   petal: cosmos
   color: "#f2a0b0"
   day_color: "#e18a9d"
   center: "#f6dc8c"
 - key: ai
   label: AI and language models
+  intro: "Construction sites change often, and people describe them in everyday words. I use large language models with value maps and scene graphs so that robots can navigate from open-ended language."
   petal: star
   color: "#f5c462"
   day_color: "#e1ab42"
   center: "#a8552f"
 - key: fabrication
   label: Digital fabrication
+  intro: "Work on 3D concrete printing, robot-arm programming, and computational design, mostly from my time at Tsinghua University, before my Ph.D. See the [Portfolio](/portfolio/) for projects."
   petal: poppy
   color: "#c5abf2"
   day_color: "#a98cdc"

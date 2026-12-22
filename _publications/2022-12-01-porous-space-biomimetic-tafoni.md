@@ -4,6 +4,9 @@ collection: publications
 category: conferences
 garden: fabrication
 garden_label: 'Tafoni'
+figure: /images/papers/porous-space-tafoni.jpg
+figure_alt: 'Rendering of a garden pavilion generated from tafoni rock forms'
+figure_license: CC BY 4.0
 permalink: /publication/2022-12-01-porous-space-biomimetic-tafoni
 excerpt: Computational design methods translate tafoni (honeycomb-like rock formations) into porous architectural
   spaces.

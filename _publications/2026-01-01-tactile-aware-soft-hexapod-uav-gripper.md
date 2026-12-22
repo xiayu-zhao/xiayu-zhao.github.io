@@ -1,5 +1,8 @@
 ---
 collection: publications
+figure: /images/papers/tactile-soft-gripper.jpg
+figure_alt: 'Drone with a soft six-legged gripper, its parts, and concept scenes of placing a sign and perching on a beam'
+figure_license: © ASCE
 permalink: /publication/2026-01-01-tactile-aware-soft-hexapod-uav-gripper
 excerpt: A tactile-aware soft hexapod UAV gripper for multimodal aerial manipulation in construction.
 title: Tactile-Aware Soft Hexapod UAV Gripper for Multi-Modal Aerial Manipulation in Construction

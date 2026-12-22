@@ -4,6 +4,8 @@ collection: publications
 category: conferences
 garden: [inspection, aerial]
 garden_label: 'Sensor|fusion'
+figure: /images/papers/aerial-ground-sensor-fusion.jpg
+figure_alt: 'Two inspection phases: an aerial survey by drone, then detailed inspection by hexapod and tracked robots'
 permalink: /publication/2025-06-01-sensor-fusion-hierarchical-inspection-aerial-ground
 excerpt: Sensor fusion and a hierarchical inspection strategy coordinate aerial–ground robot teams for construction
   and inspection.

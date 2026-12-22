@@ -1,5 +1,7 @@
 ---
 collection: publications
+figure: /images/papers/3d-printing-review.svg
+figure_alt: 'Illustration of a gantry printer building a concrete wall in layers'
 permalink: /publication/2021-01-01-research-progress-current-applications-3d-printing
 excerpt: A review of research progress and current applications of 3D printing construction technology.
 title: Research Progress and Current Applications of 3D Printing Construction Technology

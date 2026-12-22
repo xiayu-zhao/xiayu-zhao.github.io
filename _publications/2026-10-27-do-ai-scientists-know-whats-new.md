@@ -4,6 +4,8 @@ collection: publications
 category: preprints
 garden: ai
 garden_label: 'ClaimNov'
+figure: /images/papers/claimnov-novelty-check.jpg
+figure_alt: 'Comparison of novelty checks: ClaimNov catches 367 of 380 copied ideas with 1.5% false alarms'
 permalink: /publication/2026-10-27-do-ai-scientists-know-whats-new
 excerpt: A claim-level novelty check (ClaimNov) for AI scientific discovery pipelines, evaluated with temporal ground
   truth.

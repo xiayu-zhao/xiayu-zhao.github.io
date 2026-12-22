@@ -5,6 +5,9 @@ collection: publications
 category: conferences
 garden: ai
 garden_label: 'RL|navigation'
+figure: /images/papers/rl-robot-navigation.jpg
+figure_alt: 'System diagram: a reinforcement-learning model trained in simulation, linked to a wheeled robot with a laser scanner and compared with A* and a human operator'
+figure_license: © ASCE
 permalink: /publication/2024-06-01-adaptive-intelligence-robot-navigation
 excerpt: A deep-reinforcement-learning cyber–physical system integrates real-time sensing, decision-making, and
   control to improve robot navigation efficiency in construction.

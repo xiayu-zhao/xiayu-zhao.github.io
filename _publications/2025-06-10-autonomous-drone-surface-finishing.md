@@ -1,5 +1,8 @@
 ---
 collection: publications
+figure: /images/papers/drone-surface-finishing.jpg
+figure_alt: 'Diagram of a drone that plans its path over a surface using camera and LiDAR data'
+figure_license: © Springer Nature
 permalink: /publication/2025-06-10-autonomous-drone-surface-finishing
 excerpt: An autonomous drone-based system for precision, non-contact surface finishing in construction.
 title: Autonomous Drone-Based System for Precision, Non-contact Surface Finishing in Construction

@@ -1,5 +1,12 @@
 ---
 collection: publications
+figure: /images/papers/soft-landing-platform.jpg
+figure_alt: 'Soft drone leg that bends in two directions, and the drone with its sensors and six soft legs'
+figure_license: CC BY-NC 4.0
+research_anchor: soft-drone-landing-and-contact-sensing
+highlights:
+- '**Simulation:** Stable contact on slopes up to 30°, where the rigid baseline failed. Accuracy was 95.3% for contact detection and 89.8% for stable contact.'
+- '**Benchtop tests:** A physical soft-leg prototype matched the simulated bending.'
 permalink: /publication/2026-05-27-soft-pneumatic-uav-landing-perception
 excerpt: A soft pneumatic UAV landing and perception platform combines visual, tactile, and spatial sensing for
   gentle contact-based infrastructure inspection.

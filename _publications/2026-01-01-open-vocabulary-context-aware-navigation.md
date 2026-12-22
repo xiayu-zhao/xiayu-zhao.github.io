@@ -1,5 +1,9 @@
 ---
 collection: publications
+figure: /images/papers/open-vocabulary-navigation.jpg
+figure_alt: 'Diagram: site information, instructions, and safety rules pass through a language model, scene graph, and value map to a path planner'
+figure_license: © ASCE
+research_anchor: language-guided-navigation
 permalink: /publication/2026-01-01-open-vocabulary-context-aware-navigation
 excerpt: Open-vocabulary construction-site navigation combines LLM-driven value maps with hierarchical scene graphs.
 title: 'Open-Vocabulary, Context-Aware Robot Navigation on Construction Sites: Integrating LLM-Driven Value Map

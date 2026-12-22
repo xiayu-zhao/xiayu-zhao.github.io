@@ -5,6 +5,9 @@ collection: publications
 category: books
 garden: [aerial, humans]
 garden_label: 'Humanoid|navigation'
+figure: /images/papers/uav-assisted-humanoid-navigation.jpg
+figure_alt: 'Workflow: a drone scans a simulated site, and the labeled map is turned into a path for a humanoid robot'
+figure_license: © ASCE
 permalink: /publication/2026-06-02-uav-assisted-humanoid-navigation-voxelization
 excerpt: UAV site scans, adaptive voxelization, and value-map composition guide humanoid robots safely across construction
   sites.

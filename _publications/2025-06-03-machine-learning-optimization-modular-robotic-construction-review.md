@@ -4,6 +4,9 @@ collection: publications
 category: conferences
 garden: [ai, fabrication]
 garden_label: 'Modular|robotics'
+figure: /images/papers/modular-robotics-review.jpg
+figure_alt: 'Diagram of deep reinforcement learning for modular robots, with agent, condition, reward, action, and environment'
+figure_license: © ASCE
 permalink: /publication/2025-06-03-machine-learning-optimization-modular-robotic-construction-review
 excerpt: A review of machine learning methods for optimizing modular robotic systems in construction.
 date: '2025-01-01'

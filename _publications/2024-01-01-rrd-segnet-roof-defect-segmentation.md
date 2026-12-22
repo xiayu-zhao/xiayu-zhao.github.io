@@ -4,6 +4,13 @@ collection: publications
 category: manuscripts
 garden: inspection
 garden_label: 'RRD-|SegNet'
+figure: /images/papers/rrd-segnet.jpg
+figure_alt: 'Overview of the roof-defect method: datasets, segmentation network, and real-time detection on a hexapod robot'
+research_anchor: roof-defect-detection
+highlights:
+- '**Dataset:** 85.2% precision and 76.8% recall (mAP50 74.1%) on 1,350 images with six classes. It outperformed state-of-the-art models.'
+- '**Field tests:** F1 scores from 0.720 to 0.945, at 1.62 ms per frame.'
+- '**Recognition:** [Featured journal cover](/posts/2025/03/journal-cover-feature/), Volume 40, Issue 23.'
 permalink: /publication/2024-01-01-rrd-segnet-roof-defect-segmentation
 excerpt: RRD-SegNet uses deep learning for real-time roof defect detection and segmentation, improving the efficiency
   and accuracy of robotic inspection.
