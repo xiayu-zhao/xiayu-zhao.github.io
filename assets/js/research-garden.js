@@ -1,13 +1,14 @@
 /* Draws the research garden from the JSON in _includes/research-garden.html.
-   Plants come from _data/garden.yml and flowers from _publications. */
+   Plants come from _data/garden.yml and flowers from _publications.
+   The house, robots and cats are in garden-scene.js. */
 (function () {
   "use strict";
 
   var NS = "http://www.w3.org/2000/svg";
   var PLANT_WIDTH = 152;
-  var GROUND = 452;
-  var HEIGHT = 534;
-  var STEP = 54;
+  var GROUND = 634;
+  var HEIGHT = 716;
+  var STEP = 52;
   var TYPES = {
     manuscripts: "Journal article",
     conferences: "Conference paper",
@@ -44,35 +45,6 @@
     return x - Math.floor(x);
   }
 
-  function drawSky(root, width) {
-    var i;
-    for (i = 0; i < 46; i++) {
-      svg("circle", {
-        cx: (vary(i) * width).toFixed(1), cy: (vary(i + 90) * 250).toFixed(1),
-        r: (0.5 + vary(i + 40) * 0.8).toFixed(2), class: "garden__star"
-      }, root);
-    }
-    svg("path", { d: "M" + (width - 52) + " 30a24 24 0 1 0 20 38a20 20 0 0 1 -20 -38Z", class: "garden__moon" }, root);
-    svg("path", {
-      d: "M0 " + (GROUND - 42) + "Q" + width * 0.2 + " " + (GROUND - 90) + " " + width * 0.45 + " " + (GROUND - 48) + "T" + width + " " + (GROUND - 70) + "V" + HEIGHT + "H0Z",
-      class: "garden__hill"
-    }, root);
-    svg("path", {
-      d: "M0 " + GROUND + "Q" + width * 0.25 + " " + (GROUND - 9) + " " + width * 0.5 + " " + GROUND +
-        "T" + width + " " + (GROUND - 2) + "V" + HEIGHT + "H0Z",
-      class: "garden__ground"
-    }, root);
-    for (i = 0; i < 70; i++) {
-      var x = vary(i + 300) * width;
-      var h = 5 + vary(i + 400) * 9;
-      svg("path", {
-        d: "M" + x.toFixed(1) + " " + (GROUND + 2) + "q" + (vary(i + 500) * 6 - 3).toFixed(1) + " " + (-h / 2).toFixed(1) +
-          " " + (vary(i + 600) * 8 - 4).toFixed(1) + " " + (-h).toFixed(1),
-        class: "garden__grass"
-      }, root);
-    }
-  }
-
   function drawLeaf(parent, x, y, side, size) {
     svg("path", {
       d: "M0 0C" + size * 0.3 + " " + -size * 0.55 + " " + size * 0.85 + " " + -size * 0.5 + " " + size + " " + -size * 0.25 +
@@ -88,7 +60,7 @@
     var radius = large ? 23 : 15.5;
     var i;
     if (category === "preprints") {
-      svg("path", { d: "M0 9C-9 5 -9 -6 0 -15C9 -6 9 5 0 9Z", fill: plant.color }, parent);
+      svg("path", { d: "M0 9C-9 5 -9 -6 0 -15C9 -6 9 5 0 9Z", class: "garden__petal" }, parent);
       svg("path", { d: "M0 9C-3 3 -3 -6 0 -15C3 -6 3 3 0 9Z", fill: plant.center, opacity: 0.35 }, parent);
       svg("path", { d: "M0 12C-9 9 -10 1 -7 -3C-5 2 -2 4 0 5C2 4 5 2 7 -3C10 1 9 9 0 12Z", class: "garden__leaf" }, parent);
       return;
@@ -96,7 +68,7 @@
     function ring(scale, turn, opacity) {
       for (i = 0; i < shape.count; i++) {
         svg("path", {
-          d: shape.d, fill: plant.color, opacity: opacity, class: "garden__petal",
+          d: shape.d, opacity: opacity, class: "garden__petal",
           transform: "rotate(" + (turn + i * 360 / shape.count).toFixed(1) + ") scale(" + (radius * scale).toFixed(2) + ")"
         }, parent);
       }
@@ -134,9 +106,12 @@
   function drawPlant(root, plant, papers, index, flowers) {
     var x = PLANT_WIDTH * (index + 0.5);
     var group = svg("g", { class: "garden__plant" }, root);
+    group.style.setProperty("--night-petal", plant.color);
+    group.style.setProperty("--day-petal", plant.day_color || plant.color);
     var stems = svg("g", {}, group);
+    var names = svg("g", {});
     var last = papers.length - 1;
-    var base = GROUND - 66 - vary(index + 7) * 14;
+    var base = GROUND - 98 - vary(index + 7) * 14;
     var tipY = base - last * STEP;
     var lean = (vary(index + 21) - 0.5) * 10;
 
@@ -181,10 +156,11 @@
       var sway = svg("g", { class: "garden__sway" }, bloom);
       sway.style.animationDelay = (-vary(index * 9 + i + 50) * 6).toFixed(2) + "s";
       drawBloom(sway, plant, paper.category);
-      drawName(group, paper.label || "", fx, y, paper.category === "manuscripts" ? 23 : 16);
+      drawName(names, paper.label || "", fx, y, paper.category === "manuscripts" ? 23 : 16);
       svg("title", {}, flower).textContent = paper.title + " (" + paper.year + ")";
       flowers.push({ node: flower, paper: paper, plant: plant });
     });
+    group.appendChild(names); // above the flowers, so no name is covered
     drawLabel(group, plant.label, "since " + papers[0].year, x);
   }
 
@@ -216,6 +192,38 @@
     html("a", "", "Citation", links).href = paper.page;
   }
 
+  function remember(key, value) {
+    try {
+      if (value === undefined) return window.localStorage.getItem(key);
+      window.localStorage.setItem(key, value);
+    } catch (error) { /* storage can be blocked; the choice then lasts for this page only */ }
+    return null;
+  }
+
+  function addControls(garden) {
+    var night = garden.querySelector("[data-set-time=night]");
+    var day = garden.querySelector("[data-set-time=day]");
+    var pause = garden.querySelector(".garden__pause");
+    function setTime(time) {
+      garden.dataset.time = time;
+      night.setAttribute("aria-pressed", String(time === "night"));
+      day.setAttribute("aria-pressed", String(time === "day"));
+    }
+    setTime(remember("garden-time") === "day" ? "day" : "night");
+    [night, day].forEach(function (button) {
+      button.addEventListener("click", function () {
+        setTime(button.dataset.setTime);
+        remember("garden-time", button.dataset.setTime);
+      });
+    });
+    pause.hidden = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    pause.addEventListener("click", function () {
+      var paused = garden.classList.toggle("garden--paused");
+      pause.textContent = paused ? "Play motion" : "Pause motion";
+    });
+    garden.querySelector(".garden__controls").hidden = false;
+  }
+
   function build(garden) {
     var data = JSON.parse(garden.querySelector(".garden__data").textContent);
     var panel = garden.querySelector(".garden__panel");
@@ -225,12 +233,14 @@
       viewBox: "0 0 " + width + " " + HEIGHT, role: "group",
       "aria-label": "Papers by research area. Use the arrow keys to move between flowers and Enter to open one."
     });
-    drawSky(root, width);
+    window.GardenScene.drawBack(root, width, GROUND, HEIGHT);
     data.plants.forEach(function (plant, i) {
       var papers = data.papers.filter(function (paper) { return paper.garden === plant.key; });
       if (papers.length) drawPlant(root, plant, papers, i, flowers);
     });
     if (!flowers.length) return;
+    window.GardenScene.drawFront(root, GROUND, garden.dataset.cheese);
+    addControls(garden);
 
     function select(item) {
       flowers.forEach(function (other) { other.node.setAttribute("aria-pressed", String(other === item)); });
@@ -256,6 +266,13 @@
 
     garden.querySelector(".garden__scene").appendChild(root);
     garden.querySelector(".garden__key").hidden = false;
+
+    // Stop the animation while the garden is off screen.
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        garden.classList.toggle("garden--offscreen", !entries[entries.length - 1].isIntersecting);
+      }).observe(garden);
+    }
 
     // Grow the plants the first time the garden scrolls into view.
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {

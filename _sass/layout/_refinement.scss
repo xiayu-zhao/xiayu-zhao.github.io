@@ -147,28 +147,114 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 /* Research garden (home and Research pages); drawn by assets/js/research-garden.js */
 .garden { margin: 0 0 2rem; }
 .page__content .garden p { margin-bottom: 0.5rem; }
-.garden__scroll { overflow-x: auto; border: 1px solid var(--global-border-color); border-radius: 6px; background: linear-gradient(#182147, #2d3d70 75%); }
+.garden {
+  --g-hill: #2c2a5c; --g-side: #25305f; --g-wall: #283464; --g-board: #212c59; --g-corner: #46558a; --g-base: #39406b;
+  --g-trim: #dfe6f0; --g-chimney: #7a5566; --g-chimney-cap: #9b7180; --g-ridge: #8d7690; --g-gap: #15182f;
+  --g-shingle-0: #5a5170; --g-shingle-1: #675c7c; --g-shingle-2: #4e4664; --g-shingle-3: #746787; --g-shingle-4: #605676;
+  --g-ground: #16343d; --g-grass: #3f7d6b; --g-stem: #5fa57f; --g-text: #e6eef5; --g-halo: #202b57; --g-since: #a9bfcf;
+  --g-petal-edge: rgba(24, 33, 71, 0.35); --g-water: #a8e2fb; --g-ring: #fff;
+}
+.garden[data-time="day"] {
+  --g-hill: #86bd8e; --g-side: #a9c8a4; --g-wall: #bfd8b8; --g-board: #a9c6a2; --g-corner: #f7faf5; --g-base: #cbb698;
+  --g-trim: #fff; --g-chimney: #b8705f; --g-chimney-cap: #d08d7b; --g-ridge: #a58c98; --g-gap: #4d3f50;
+  --g-shingle-0: #94838e; --g-shingle-1: #a2919c; --g-shingle-2: #877682; --g-shingle-3: #ae9da8; --g-shingle-4: #9a8a95;
+  --g-ground: #2b6644; --g-grass: #63b071; --g-stem: #2f7d52; --g-text: #17224a; --g-halo: #d3e5cd; --g-since: #d3e8d8;
+  --g-petal-edge: rgba(24, 33, 71, 0.6); --g-water: #2b8fd0; --g-ring: #17224a;
+}
+.garden__controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.6rem; }
+.garden__controls button { min-height: 34px; padding: 0.25rem 0.9rem; border: 1px solid var(--theme-accent); border-radius: 4px; background: transparent; color: var(--global-link-color); font: inherit; font-size: 0.93rem; cursor: pointer; }
+.garden__switch { display: inline-flex; }
+.garden__switch button:first-child { border-radius: 4px 0 0 4px; }
+.garden__switch button:last-child { border-left: 0; border-radius: 0 4px 4px 0; }
+.garden__switch button[aria-pressed="true"] { background: var(--theme-accent); color: #101a3e; font-weight: 700; }
+.garden__scroll { overflow-x: auto; border: 1px solid var(--global-border-color); border-radius: 6px; }
 .garden__scene { min-width: 690px; }
 .garden__scene svg { display: block; width: 100%; height: auto; }
 .garden__hint { display: none; }
 @media (max-width: 760px) { .garden__hint { display: inline; } }
-.garden__star { fill: #fff; opacity: 0.55; }
-.garden__moon { fill: #f6ecc9; }
-.garden__hill { fill: #22406a; }
-.garden__ground { fill: #173a44; }
-.garden__grass { fill: none; stroke: #3f7d6b; stroke-width: 1.3; stroke-linecap: round; }
-.garden__stem { fill: none; stroke: #5fa57f; stroke-width: 3.2; stroke-linecap: round; }
+
+.garden__night, .garden__day { transition: opacity 0.6s ease; }
+.garden[data-time="night"] .garden__day, .garden[data-time="day"] .garden__night { opacity: 0; }
+.garden__hill { fill: var(--g-hill); }
+.garden__side { fill: var(--g-side); }
+.garden__wall { fill: var(--g-wall); }
+.garden__board { stroke: var(--g-board); }
+.garden__corner { fill: var(--g-corner); }
+.garden__base { fill: var(--g-base); }
+.garden__trim { fill: var(--g-trim); }
+.garden__trim-line { stroke: var(--g-trim); }
+.garden__chimney { fill: var(--g-chimney); }
+.garden__chimney-cap { fill: var(--g-chimney-cap); }
+.garden__ridge { fill: var(--g-ridge); }
+.garden__gap { fill: var(--g-gap); }
+@for $i from 0 through 4 { .garden__shingle-#{$i} { fill: var(--g-shingle-#{$i}); } }
+.garden__ground { fill: var(--g-ground); }
+.garden__grass { stroke: var(--g-grass); }
+.garden__water { stroke: var(--g-water); stroke-dasharray: 5 4; animation: garden-pour 0.6s linear infinite; }
+.garden__drop { fill: var(--g-water); animation: garden-drip 1.2s ease-in infinite; }
+@keyframes garden-pour { to { stroke-dashoffset: -9; } }
+@keyframes garden-drip { from { transform: translateY(-4px); } to { transform: translateY(8px); opacity: 0; } }
+
+.garden__rotor { animation: garden-spin-blur 0.16s linear infinite alternate; }
+@keyframes garden-spin-blur { to { transform: scaleX(0.72); } }
+.garden__patrol { animation: garden-patrol 22s ease-in-out infinite alternate; }
+@keyframes garden-patrol { 0% { transform: translate(-90px, 0); } 25% { transform: translate(-40px, 5px); } 50% { transform: translate(0, -3px); } 75% { transform: translate(55px, 4px); } 100% { transform: translate(110px, 0); } }
+.garden__drive { animation: garden-drive 14s ease-in-out infinite alternate; }
+@keyframes garden-drive { 0%, 15% { transform: translateX(8px); } 85%, 100% { transform: translateX(-70px); } }
+.garden__drive .garden__wheel { animation: garden-roll 14s ease-in-out infinite alternate; }
+@keyframes garden-roll { 0%, 15% { transform: rotate(0); } 85%, 100% { transform: rotate(-640deg); } }
+.garden__creep { animation: garden-creep 18s linear infinite alternate; }
+@keyframes garden-creep { from { transform: translateX(-26px); } to { transform: translateX(18px); } }
+.garden__creep .garden__step { animation: garden-step 0.9s ease-in-out infinite alternate; }
+.garden__creep .garden__step--near { animation-delay: -0.9s; }
+@keyframes garden-step { from { transform: translateX(-2.5px); } to { transform: translateX(2.5px); } }
+.garden__nod { animation: garden-nod 5s ease-in-out infinite alternate; }
+@keyframes garden-nod { 0%, 40% { transform: rotate(0); } 60%, 100% { transform: rotate(7deg); } }
+.garden__detect { animation: garden-detect 2.4s ease-in-out infinite; }
+@keyframes garden-detect { 50% { opacity: 0.35; } }
+.garden__rays { animation: garden-turn 60s linear infinite; }
+@keyframes garden-turn { to { transform: rotate(360deg); } }
+.garden__cloud { animation: garden-cloud 30s ease-in-out infinite alternate; }
+@keyframes garden-cloud { from { transform: translateX(-22px); } to { transform: translateX(22px); } }
+
+/* Without animation the cats rest at these positions. */
+.garden__cat--cheese { --stride: 1s; transform: translateX(345px); animation: garden-prowl 48s linear infinite; }
+.garden__cat--stray { --stride: 0.46s; transform: translateX(345px); animation: garden-run 17s linear infinite; pointer-events: none; }
+@keyframes garden-prowl {
+  0% { transform: translateX(40px); } 48% { transform: translateX(592px); } 50% { transform: translateX(592px) scaleX(-1); }
+  98% { transform: translateX(40px) scaleX(-1); } 100% { transform: translateX(40px); }
+}
+@keyframes garden-run {
+  0% { transform: translateX(-60px); } 46% { transform: translateX(785px); } 46.01%, 50% { transform: translateX(785px) scaleX(-1); }
+  96% { transform: translateX(-60px) scaleX(-1); } 96.01%, 100% { transform: translateX(-60px); }
+}
+.garden__leg { animation: garden-stride var(--stride) ease-in-out infinite; }
+@keyframes garden-stride { 0%, 100% { transform: rotate(24deg); } 50% { transform: rotate(-24deg); } }
+.garden__cat--stray .garden__leg { animation-name: garden-gallop; }
+@keyframes garden-gallop { 0%, 100% { transform: rotate(46deg); } 50% { transform: rotate(-46deg); } }
+.garden__tail { animation: garden-tail 1.6s ease-in-out infinite alternate; }
+@keyframes garden-tail { from { transform: rotate(-10deg); } to { transform: rotate(16deg); } }
+.garden__head { animation: garden-bob var(--stride) ease-in-out infinite; }
+@keyframes garden-bob { 50% { transform: translateY(1.2px); } }
+.garden__cheese { cursor: pointer; outline: none; }
+.garden__cheese-target { stroke: var(--g-ring); stroke-width: 1.6; stroke-opacity: 0; }
+.garden__cheese:hover .garden__cheese-target, .garden__cheese:focus-visible .garden__cheese-target { stroke-opacity: 1; }
+/* Cheese stops while pointed at, so the link is easy to select. */
+.garden__cheese:hover *, .garden__cheese:focus *, .garden--paused .garden__scene *, .garden--offscreen .garden__scene * { animation-play-state: paused !important; }
+
+.garden__stem { fill: none; stroke: var(--g-stem); stroke-width: 3.2; stroke-linecap: round; }
 .garden__stem--branch { stroke-width: 2.1; }
-.garden__leaf { fill: #5fa57f; }
-.garden__petal { stroke: rgba(24, 33, 71, 0.35); stroke-width: 0.045; }
+.garden__leaf { fill: var(--g-stem); }
+.garden__petal { fill: var(--night-petal); stroke: var(--g-petal-edge); stroke-width: 0.045; }
+.garden[data-time="day"] .garden__petal { fill: var(--day-petal); }
 .garden__label { fill: #e6eef5; font-family: $main-font; font-size: 16px; font-weight: 700; text-anchor: middle; }
-.garden__since { fill: #a9bfcf; font-size: 14px; font-weight: 500; }
-.garden__name { fill: #e6eef5; font-family: $main-font; font-size: 14px; font-weight: 700; text-anchor: middle; pointer-events: none; paint-order: stroke; stroke: #202b57; stroke-width: 3px; stroke-linejoin: round; }
+.garden__since { fill: var(--g-since); font-size: 14px; font-weight: 500; }
+.garden__name { fill: var(--g-text); font-family: $main-font; font-size: 14px; font-weight: 700; text-anchor: middle; pointer-events: none; paint-order: stroke; stroke: var(--g-halo); stroke-width: 3px; stroke-linejoin: round; }
 .garden__sway { animation: garden-sway 6s ease-in-out infinite alternate; }
 @keyframes garden-sway { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
 .garden__flower { cursor: pointer; outline: none; }
 .garden__hit { fill: transparent; }
-.garden__ring { fill: rgba(255, 255, 255, 0.1); stroke: #fff; stroke-width: 1.6; opacity: 0; }
+.garden__ring { fill: rgba(255, 255, 255, 0.1); stroke: var(--g-ring); stroke-width: 1.6; opacity: 0; }
 .garden__flower:focus-visible .garden__ring, .garden__flower[aria-pressed="true"] .garden__ring { opacity: 1; }
 .garden__bloom { transition: transform 0.2s ease; }
 .garden__flower:hover .garden__bloom { transform: scale(1.18); }
