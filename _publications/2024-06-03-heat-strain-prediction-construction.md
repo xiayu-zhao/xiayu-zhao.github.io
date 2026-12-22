@@ -3,6 +3,8 @@ title: 'Improving Heat Strain Prediction in Construction Workers: A Transfer Lea
   Challenges'
 collection: publications
 category: conferences
+garden: [humans, ai]
+garden_label: 'Heat|strain'
 permalink: /publication/2024-06-03-heat-strain-prediction-construction
 excerpt: Transfer learning addresses individual variability to improve heat-strain prediction across construction
   workers and environmental conditions.

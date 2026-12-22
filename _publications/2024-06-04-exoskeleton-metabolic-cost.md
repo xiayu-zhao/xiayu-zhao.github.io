@@ -3,6 +3,8 @@ title: Understanding the Impact of an Exoskeleton System on the Metabolic Cost o
   Construction Tasks
 collection: publications
 category: conferences
+garden: humans
+garden_label: 'Exoskeleton|cost'
 permalink: /publication/2024-06-04-exoskeleton-metabolic-cost
 excerpt: An investigation of exoskeleton effects on metabolic cost during repetitive construction tasks, examining
   physiological impacts and ergonomic benefits and limitations.

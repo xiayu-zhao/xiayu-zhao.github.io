@@ -2,6 +2,8 @@
 title: Simulation Algorithm Based on Weathered Rock Morphology and Optimization Algorithm for Design Applications
 collection: publications
 category: conferences
+garden: fabrication
+garden_label: 'Weathered|rock'
 permalink: /publication/2022-07-01-simulation-algorithm-weathered-rock
 excerpt: Simulation of weathered rock morphology and optimization algorithms that translate natural processes into
   architectural forms.

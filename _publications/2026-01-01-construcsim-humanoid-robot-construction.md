@@ -5,6 +5,8 @@ excerpt: A reproducible construction simulation platform for dexterous humanoid 
   contact.
 title: 'ConstrucSim: A Reproducible Platform for Dexterous Humanoid Robot Perception, Planning, and Contact in Construction'
 category: conferences
+garden: humans
+garden_label: 'ConstrucSim'
 date: '2026-01-01'
 venue: Construction Research Congress 2026
 citation: 'Ren, T., Hasan, I., Zhao, X., Liu, Y., Jebelli, H. (2026). &quot;ConstrucSim: A Reproducible Platform

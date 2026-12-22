@@ -1,0 +1,22 @@
+{% assign garden_papers = site.publications | where_exp: "p", "p.garden" | sort: "date" %}
+<section class="garden" id="research-garden" data-time="night" data-cheese="{{ '/my-life/cat/' | relative_url }}" aria-label="Research garden">
+<div class="garden__top">
+<p class="garden__intro">See how my research is growing! 🌷 Click on a flower to read more. Garden design inspired by <a href="https://philippelaban.com/">Philippe Laban</a> and <a href="https://ladypary.github.io/">Parisa Rabbani</a>.<span class="garden__hint"> Swipe sideways to see every plant.</span></p>
+<div class="garden__controls" hidden>
+<span class="garden__switch" role="group" aria-label="Time of day"><button type="button" data-set-time="night" aria-pressed="true">Night</button><button type="button" data-set-time="day" aria-pressed="false">Sunny</button></span>
+<button type="button" class="garden__pause" aria-label="Pause motion">Pause</button>
+</div>
+</div>
+<div class="garden__scroll"><div class="garden__scene"></div></div>
+<div class="garden__key" hidden>
+<span>Large flower: journal</span><span>Small flower: conference or book chapter</span><span>Bud: preprint</span><span>Two colors: two areas</span><span>Orange cat: <a href="{{ '/my-life/cat/' | relative_url }}">Cheese</a></span>
+</div>
+<div class="garden__panel" aria-live="polite" hidden></div>
+<noscript><p>The garden needs JavaScript. See the <a href="{{ '/publications/' | relative_url }}">list of publications</a>.</p></noscript>
+<script type="application/json" class="garden__data">
+{"plants": {{ site.data.garden | jsonify }},
+"papers": [{% for p in garden_papers %}{"garden": {{ p.garden | jsonify }}, "label": {{ p.garden_label | jsonify }}, "title": {{ p.title | jsonify }}, "category": {{ p.category | jsonify }}, "year": {{ p.date | date: "%Y" | jsonify }}, "venue": {{ p.venue | jsonify }}, "authors": {{ p.authors | jsonify }}, "summary": {{ p.excerpt | strip_html | strip | jsonify }}, "note": {{ p.cv_note | jsonify }}, "paper": {{ p.paperurl | jsonify }}, "page": {{ p.url | relative_url | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}
+</script>
+<script src="{{ '/assets/js/garden-scene.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/research-garden.js' | relative_url }}" defer></script>
+</section>

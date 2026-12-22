@@ -16,6 +16,10 @@ layout: default
   {% endunless %}
 {% endif %}
 
+{% if page.garden_top %}
+  <div class="garden-top">{% include research-garden.html %}</div>
+{% endif %}
+
 <div id="main" role="main">
   {% include sidebar.html %}
 

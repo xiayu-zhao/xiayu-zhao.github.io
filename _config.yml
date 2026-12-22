@@ -83,12 +83,14 @@ author:
 
 # Publication Category - The following the list of publication categories and their headings
 publication_category:
-  books:
-    title: 'Books'
   manuscripts:
-    title: 'Journal Articles'    
+    title: 'Journal Articles'
   conferences:
     title: 'Conference Papers'
+  books:
+    title: 'Book Chapters'
+  preprints:
+    title: 'Preprints'
 
 # Site Settings
 teaser                   :  # filename of teaser fallback teaser image placed in /images/ for social media previews
@@ -163,7 +165,6 @@ analytics:
 include:
   - .htaccess
   - _pages
-  - files
 exclude:
   - "*.sublime-project"
   - "*.sublime-workspace"
@@ -191,6 +192,24 @@ exclude:
   - README
   - tmp
   - vendor
+  # Working notes and tools: keep in the repo, but do not publish on the site
+  - CLAUDE.md
+  - CONTRIBUTING.md
+  - KnowledgeDiary.md
+  - PubliscationList.docx
+  - README.md
+  - README-XY.md
+  - cv_sources
+  - docker-compose.yaml
+  - markdown_generator
+  - scripts
+  - CV_latex/README.txt
+  - CV_latex/*.tex
+  - CV_latex/*.aux
+  - CV_latex/*.log
+  - CV_latex/*.out
+  - CV_latex/*.synctex.gz
+  - CV_latex/CV_XiayuZhao_1page_v2.pdf
 keep_files:
   - .git
   - .svn
