@@ -10,6 +10,8 @@ title: 'ConstrucSim: A Reproducible Platform for Dexterous Humanoid Robot Percep
 category: conferences
 garden: humans
 garden_label: 'ConstrucSim'
+garden_venue: CRC 2026
+garden_spot: [40, 192]
 date: '2026-01-01'
 venue: Construction Research Congress 2026
 citation: 'Ren, T., Hasan, I., Zhao, X., Liu, Y., Jebelli, H. (2026). &quot;ConstrucSim: A Reproducible Platform

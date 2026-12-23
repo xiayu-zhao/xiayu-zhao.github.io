@@ -4,6 +4,8 @@ collection: publications
 category: conferences
 garden: fabrication
 garden_label: 'Weathered|rock'
+garden_venue: CDRF 2022
+garden_spot: [90, 67]
 figure: /images/papers/weathered-rock-simulation.jpg
 figure_alt: 'Input mesh, simulated weathering, and the resulting building design and renderings'
 figure_license: CC BY 4.0

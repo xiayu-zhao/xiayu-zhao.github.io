@@ -182,14 +182,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   --g-hill: #2c2a5c; --g-side: #25305f; --g-wall: #283464; --g-board: #212c59; --g-corner: #46558a; --g-base: #39406b;
   --g-trim: #dfe6f0; --g-chimney: #7a5566; --g-chimney-cap: #9b7180; --g-ridge: #8d7690; --g-gap: #15182f;
   --g-shingle-0: #5a5170; --g-shingle-1: #675c7c; --g-shingle-2: #4e4664; --g-shingle-3: #746787; --g-shingle-4: #605676;
-  --g-ground: #16343d; --g-grass: #3f7d6b; --g-stem: #5fa57f; --g-text: #e6eef5; --g-halo: #202b57; --g-since: #a9bfcf;
+  --g-ground: #16343d; --g-grass: #3f7d6b; --g-stem: #5fa57f; --g-text: #e6eef5; --g-halo: #202b57; --g-since: #a9bfcf; --g-venue: #aab1bf;
   --g-petal-edge: rgba(24, 33, 71, 0.35); --g-water: #a8e2fb; --g-ring: #fff;
 }
 .garden[data-time="day"] {
   --g-hill: #8bb892; --g-side: #b3cade; --g-wall: #cde0ee; --g-board: #b5cde1; --g-corner: #f7faf5; --g-base: #c6b59d;
   --g-trim: #fff; --g-chimney: #af7668; --g-chimney-cap: #c89284; --g-ridge: #a38f98; --g-gap: #4c414e;
   --g-shingle-0: #92858e; --g-shingle-1: #a0939c; --g-shingle-2: #857881; --g-shingle-3: #ac9fa8; --g-shingle-4: #988c94;
-  --g-ground: #316045; --g-grass: #6ba876; --g-stem: #377553; --g-text: #17224a; --g-halo: #dfebf4; --g-since: #d5e6d9;
+  --g-ground: #316045; --g-grass: #6ba876; --g-stem: #377553; --g-text: #17224a; --g-halo: #dfebf4; --g-since: #d5e6d9; --g-venue: #535c69;
   --g-petal-edge: rgba(24, 33, 71, 0.6); --g-water: #3c8cc0; --g-ring: #1c2545;
 }
 .garden__top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 1.25rem; margin-bottom: 0.7rem; }
@@ -277,10 +277,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .garden__stem--branch { stroke-width: 2.1; }
 .garden__leaf { fill: var(--g-stem); }
 .garden__petal { fill: var(--night-petal); stroke: var(--g-petal-edge); stroke-width: 0.045; }
+.garden__petal--bud { stroke-width: 0.8; }
 .garden[data-time="day"] .garden__petal { fill: var(--day-petal); }
 .garden__label { fill: #e6eef5; font-family: $main-font; font-size: 16px; font-weight: 700; text-anchor: middle; }
 .garden__since { fill: var(--g-since); font-size: 14px; font-weight: 500; }
 .garden__name { fill: var(--g-text); font-family: $main-font; font-size: 14px; font-weight: 700; text-anchor: middle; pointer-events: none; paint-order: stroke; stroke: var(--g-halo); stroke-width: 3px; stroke-linejoin: round; }
+.garden__name--venue, .garden__since { font-variant-numeric: lining-nums; }
+.garden__name--venue { fill: var(--g-venue); font-size: 12px; font-weight: 700; }
 .garden__sway { animation: garden-sway 6s ease-in-out infinite alternate; }
 @keyframes garden-sway { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
 .garden__flower { cursor: pointer; outline: none; }

@@ -4,6 +4,8 @@ collection: publications
 category: conferences
 garden: [inspection, aerial]
 garden_label: 'Hybrid|UAV-UGV'
+garden_venue: i3CE 2025
+garden_spot: [57, 175, 49]
 figure: /images/papers/hybrid-uav-ugv.jpg
 figure_alt: 'A drone that docks with wheeled, tracked, or multi-legged ground modules, and a simulated mapping test'
 figure_license: © ASCE

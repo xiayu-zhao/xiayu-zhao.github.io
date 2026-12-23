@@ -4,6 +4,8 @@ collection: publications
 category: conferences
 garden: fabrication
 garden_label: 'Tafoni'
+garden_venue: Archit. Intell. 2022
+garden_spot: [110, 144]
 figure: /images/papers/porous-space-tafoni.jpg
 figure_alt: 'Rendering of a garden pavilion generated from tafoni rock forms'
 figure_license: CC BY 4.0

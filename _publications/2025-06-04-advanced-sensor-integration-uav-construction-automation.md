@@ -2,8 +2,10 @@
 title: Advanced Sensor Integration for Enhanced Flight Control in UAV-Based Construction Automation
 collection: publications
 category: conferences
-garden: aerial
+garden: [aerial, ai]
 garden_label: 'Flight|control'
+garden_venue: ISARC 2025
+garden_spot: [111, 165, 31]
 figure: /images/papers/sensor-integration-flight-control.jpg
 figure_alt: 'Diagram of multi-sensor localization and mapping linked to reinforcement-learning stability control'
 permalink: /publication/2025-06-04-advanced-sensor-integration-uav-construction-automation

@@ -2,8 +2,10 @@
 title: Dynamic Robotic Control Strategies for UAV Stability with Rotatory Payload
 collection: publications
 category: conferences
-garden: aerial
+garden: [aerial, ai]
 garden_label: 'Payload|stability'
+garden_venue: i3CE 2025
+garden_spot: [142, 242]
 figure: /images/papers/uav-payload-stability.jpg
 figure_alt: 'Diagram of drone load sensing linked to reinforcement learning and model predictive control of motor thrust'
 figure_license: © ASCE

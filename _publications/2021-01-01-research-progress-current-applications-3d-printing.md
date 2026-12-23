@@ -8,6 +8,8 @@ title: Research Progress and Current Applications of 3D Printing Construction Te
 category: manuscripts
 garden: fabrication
 garden_label: '3D|printing'
+garden_venue: COA 2021
+garden_spot: [-40, 57]
 date: '2021-01-01'
 venue: Chinese & Overseas Architecture
 citation: Zhao, X., Xu, W. (2021). &quot;Research Progress and Current Applications of 3D Printing Construction

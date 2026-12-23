@@ -4,6 +4,8 @@ collection: publications
 category: conferences
 garden: [fabrication, ai]
 garden_label: 'Modular|robotics'
+garden_venue: i3CE 2024
+garden_spot: [40, 155, 31]
 figure: /images/papers/modular-robotics-review.jpg
 figure_alt: 'Diagram of deep reinforcement learning for modular robots, with agent, condition, reward, action, and environment'
 figure_license: © ASCE

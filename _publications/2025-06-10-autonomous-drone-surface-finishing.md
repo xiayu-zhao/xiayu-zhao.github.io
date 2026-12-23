@@ -9,6 +9,8 @@ title: Autonomous Drone-Based System for Precision, Non-contact Surface Finishin
 category: conferences
 garden: aerial
 garden_label: 'Drone|finishing'
+garden_venue: OES 2025
+garden_spot: [95, 42]
 date: '2025-06-10'
 venue: Olympiad in Engineering Science
 citation: Ren, T., Zhao, X., Jebelli, H. (2025). &quot;Autonomous Drone-Based System for Precision, Non-contact

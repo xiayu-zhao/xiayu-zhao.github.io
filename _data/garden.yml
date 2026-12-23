@@ -1,6 +1,7 @@
 # Plants in the research garden (_includes/research-garden.html), left to right.
 # A paper joins a plant through `garden: <key>` in its _publications front matter, or
-# `garden: [<key>, <key>]` for a flower shared by two plants that are next to each other here.
+# `garden: [<key>, <key>]` for a two-colored flower shared by two plants. With `garden_stem: <key>`
+# the flower keeps both colors but grows on that plant only, for plants that are far apart.
 # color is used in Night mode and day_color in Sunny mode.
 # intro is the text above the area's papers on the Research page, and cards is the area's
 # position there (1 is the top). It does not change the garden.
@@ -21,14 +22,6 @@
   color: "#f5c462"
   day_color: "#e1ab42"
   center: "#a8552f"
-- key: humans
-  label: Humanoids and workers
-  cards: 4
-  intro: "Humanoid robots for construction sites, and technology that protects workers."
-  petal: cosmos
-  color: "#f2a0b0"
-  day_color: "#e18a9d"
-  center: "#f6dc8c"
 - key: aerial
   label: Hybrid Aerial robots
   cards: 1
@@ -45,3 +38,11 @@
   color: "#f3efe0"
   day_color: "#fefcf5"
   center: "#e9b949"
+- key: humans
+  label: Humanoids and workers
+  cards: 4
+  intro: "Humanoid robots for construction sites, and technology that protects workers."
+  petal: cosmos
+  color: "#f2a0b0"
+  day_color: "#e18a9d"
+  center: "#f6dc8c"

@@ -9,14 +9,14 @@
 </div>
 <div class="garden__scroll"><div class="garden__scene"></div></div>
 <div class="garden__key" hidden>
-<span>Large flower: journal</span><span>Small flower: conference or book chapter</span><span>Bud: preprint</span><span>Two colors: two areas</span><span>Orange cat: <a href="{{ '/my-life/cat/' | relative_url }}">Cheese</a></span>
+<span>Large flower: journal</span><span>Small flower: conference or book chapter</span><span>Bud: co-author paper</span><span>Higher: newer</span><span>Two colors: two areas</span><span>Orange cat: <a href="{{ '/my-life/cat/' | relative_url }}">Cheese</a></span>
 </div>
 <dialog class="garden__popup" aria-label="Paper details"><button type="button" class="garden__close" aria-label="Close" autofocus>×</button><div class="garden__popup-body"></div></dialog>
 <template class="garden__cards">{% for p in garden_papers %}{% include paper-card.html paper=p %}{% endfor %}</template>
 <noscript><p>The garden needs JavaScript. See the <a href="{{ '/publications/' | relative_url }}">list of publications</a>.</p></noscript>
 <script type="application/json" class="garden__data">
 {"plants": {{ site.data.garden | jsonify }},
-"papers": [{% for p in garden_papers %}{"garden": {{ p.garden | jsonify }}, "label": {{ p.garden_label | jsonify }}, "title": {{ p.title | jsonify }}, "category": {{ p.category | jsonify }}, "year": {{ p.date | date: "%Y" | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}
+"papers": [{% for p in garden_papers %}{"garden": {{ p.garden | jsonify }}, "stem": {{ p.garden_stem | jsonify }}, "label": {{ p.garden_label | jsonify }}, "title": {{ p.title | jsonify }}, "venue": {{ p.garden_venue | jsonify }}, "spot": {{ p.garden_spot | jsonify }}, "first": {% if p.authors[0] == "Xiayu Zhao" %}true{% else %}false{% endif %}, "category": {{ p.category | jsonify }}, "date": {{ p.garden_date | default: p.date | date: "%Y-%m-%d" | jsonify }}, "year": {{ p.date | date: "%Y" | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}
 </script>
 <script src="{{ '/assets/js/garden-scene.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/research-garden.js' | relative_url }}" defer></script>

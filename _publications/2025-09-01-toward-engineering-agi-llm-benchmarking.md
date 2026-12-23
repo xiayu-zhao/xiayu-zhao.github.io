@@ -4,6 +4,8 @@ collection: publications
 category: conferences
 garden: ai
 garden_label: 'Engineering|benchmark'
+garden_venue: NeurIPS 2025
+garden_spot: [-38, 186]
 figure: /images/papers/engdesign-benchmark.jpg
 figure_alt: 'Comparison of question-answering benchmarks with the EngDesign design-task benchmark'
 permalink: /publication/2025-09-01-toward-engineering-agi-llm-benchmarking

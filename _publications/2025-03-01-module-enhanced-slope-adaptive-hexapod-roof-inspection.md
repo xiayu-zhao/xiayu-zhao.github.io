@@ -4,6 +4,8 @@ collection: publications
 category: manuscripts
 garden: inspection
 garden_label: 'SaHa|hexapod'
+garden_venue: ASCE OPEN 2025
+garden_spot: [-53, 163]
 figure: /images/papers/saha-hexapod.jpg
 figure_alt: 'Hexapod robot walking on a custom-built shingled roof during slope and edge-detection tests'
 figure_license: CC BY 4.0
