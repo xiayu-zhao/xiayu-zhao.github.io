@@ -1,13 +1,14 @@
 {%- comment -%}
-Papers as cards, grouped by the research areas in _data/garden.yml, newest first.
+Papers as cards, grouped by the research areas in _data/garden.yml (in the order of `cards`), newest first.
 A paper shared by two areas is listed under the first one. Cards slide in on scroll (assets/js/paper-cards.js).
 {%- endcomment -%}
+{% assign areas = site.data.garden | sort: "cards" %}
 {% assign papers = site.publications | where_exp: "p", "p.garden" | sort: "date" | reverse %}
 <nav class="paper-areas" aria-label="Research areas">
-{% for area in site.data.garden %}<a href="#{{ area.label | slugify }}">{{ area.label }}</a>{% endfor %}
+{% for area in areas %}<a href="#{{ area.label | slugify }}">{{ area.label }}</a>{% endfor %}
 </nav>
 <div class="paper-cards">
-{% for area in site.data.garden %}
+{% for area in areas %}
 <h2 id="{{ area.label | slugify }}">{{ area.label }}</h2>
 {{ area.intro | markdownify }}
 <ul class="paper-list">
