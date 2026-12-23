@@ -5,6 +5,8 @@ collection: publications
 category: conferences
 garden: ai
 garden_label: 'RL|navigation'
+garden_venue: i3CE 2024
+garden_spot: [38, 44]
 figure: /images/papers/rl-robot-navigation.jpg
 figure_alt: 'System diagram: a reinforcement-learning model trained in simulation, linked to a wheeled robot with a laser scanner and compared with A* and a human operator'
 figure_license: © ASCE

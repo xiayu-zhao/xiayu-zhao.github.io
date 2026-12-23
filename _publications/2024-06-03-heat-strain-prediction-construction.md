@@ -4,7 +4,10 @@ title: 'Improving Heat Strain Prediction in Construction Workers: A Transfer Lea
 collection: publications
 category: conferences
 garden: [humans, ai]
+garden_stem: humans
 garden_label: 'Heat|strain'
+garden_venue: i3CE 2024
+garden_spot: [41, 94]
 figure: /images/papers/heat-strain-prediction.jpg
 figure_alt: 'Experiment setup: material handling task in an environmental chamber, heat-strain survey, and wristband sensor'
 figure_license: © ASCE

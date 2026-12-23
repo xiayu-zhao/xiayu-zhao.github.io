@@ -13,6 +13,8 @@ title: A Pneumatic Sensor-Equipped Hexapod Landing Gear and Gripper System for G
 category: conferences
 garden: aerial
 garden_label: 'Pneumatic|landing gear'
+garden_venue: OES 2025
+garden_spot: [38, 56]
 date: '2025-06-10'
 venue: Olympiad in Engineering Science
 citation: Zhao, X., Ren, T., Liu, Y., Jebelli, H. (2025). &quot;A Pneumatic Sensor-Equipped Hexapod Landing Gear

@@ -9,6 +9,8 @@ title: Tactile-Aware Soft Hexapod UAV Gripper for Multi-Modal Aerial Manipulatio
 category: conferences
 garden: aerial
 garden_label: 'Tactile|gripper'
+garden_venue: CRC 2026
+garden_spot: [44, 256]
 date: '2026-01-01'
 venue: Construction Research Congress 2026
 citation: Zhao, X., Liu, Y., Driggs-Campbell, K., Jebelli, H. (2026). &quot;Tactile-Aware Soft Hexapod UAV Gripper

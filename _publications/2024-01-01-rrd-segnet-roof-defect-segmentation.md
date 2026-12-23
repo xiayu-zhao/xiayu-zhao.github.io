@@ -4,6 +4,8 @@ collection: publications
 category: manuscripts
 garden: inspection
 garden_label: 'RRD-|SegNet'
+garden_venue: CACAIE 2025
+garden_spot: [44, 121]
 figure: /images/papers/rrd-segnet.jpg
 figure_alt: 'Overview of the roof-defect method: datasets, segmentation network, and real-time detection on a hexapod robot'
 research_anchor: roof-defect-detection

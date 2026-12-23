@@ -4,6 +4,8 @@ collection: publications
 category: preprints
 garden: ai
 garden_label: 'ClaimNov'
+garden_venue: arXiv 2026
+garden_spot: [0, 296]
 figure: /images/papers/claimnov-novelty-check.jpg
 figure_alt: 'Comparison of novelty checks: ClaimNov catches 367 of 380 copied ideas with 1.5% false alarms'
 permalink: /publication/2026-10-27-do-ai-scientists-know-whats-new

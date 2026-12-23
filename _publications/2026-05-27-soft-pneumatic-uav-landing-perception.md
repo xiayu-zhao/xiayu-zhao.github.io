@@ -15,6 +15,8 @@ title: A soft pneumatic UAV landing and perception platform for gentle contact-b
 category: manuscripts
 garden: [inspection, aerial]
 garden_label: 'Soft landing|platform'
+garden_venue: CACAIE 2026
+garden_spot: [120, 270]
 date: '2026-05-27'
 venue: Computer-Aided Civil and Infrastructure Engineering
 citation: Zhao, X., Liu, Y., Jebelli, H. (2026). &quot;A soft pneumatic UAV landing and perception platform for

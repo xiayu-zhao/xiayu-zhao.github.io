@@ -3,7 +3,10 @@ title: 'Grounding Large Language Models in Robot Control: Facilitating Human-Rob
 collection: publications
 category: conferences
 garden: [humans, ai]
+garden_stem: humans
 garden_label: 'LLM robot|control'
+garden_venue: i3CE 2024
+garden_spot: [-38, 48]
 figure: /images/papers/llm-robot-control.jpg
 figure_alt: 'A worker gives spoken instructions to a robot arm, and the two assemble a wooden window frame in three steps'
 figure_license: © ASCE

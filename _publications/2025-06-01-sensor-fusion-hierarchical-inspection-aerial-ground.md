@@ -4,6 +4,9 @@ collection: publications
 category: conferences
 garden: [inspection, aerial]
 garden_label: 'Sensor|fusion'
+garden_venue: ISARC 2025
+garden_spot: [154, 67, 49]
+garden_date: '2025-07-01'
 figure: /images/papers/aerial-ground-sensor-fusion.jpg
 figure_alt: 'Two inspection phases: an aerial survey by drone, then detailed inspection by hexapod and tracked robots'
 permalink: /publication/2025-06-01-sensor-fusion-hierarchical-inspection-aerial-ground

@@ -4,6 +4,9 @@ collection: publications
 category: conferences
 garden: inspection
 garden_label: 'Hexapod|control'
+garden_venue: ISARC 2025
+garden_spot: [108, 92]
+garden_date: '2025-07-01'
 figure: /images/papers/hexapod-kinematic-control.jpg
 figure_alt: 'Joints and coordinate frames of the hexapod robot and one of its legs'
 permalink: /publication/2025-06-02-adaptive-kinematic-dynamic-control-hexapod-robots

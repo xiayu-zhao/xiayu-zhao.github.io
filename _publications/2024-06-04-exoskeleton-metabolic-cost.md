@@ -5,6 +5,8 @@ collection: publications
 category: conferences
 garden: humans
 garden_label: 'Exoskeleton|cost'
+garden_venue: i3CE 2024
+garden_spot: [-91, 179]
 figure: /images/papers/exoskeleton-metabolic-cost.jpg
 figure_alt: 'Experiment setup: a participant carries loads with and without a back-support exoskeleton while wearing a portable calorimeter'
 figure_license: © ASCE

@@ -11,6 +11,8 @@ title: 'Open-Vocabulary, Context-Aware Robot Navigation on Construction Sites: I
 category: conferences
 garden: ai
 garden_label: 'Open-vocab|navigation'
+garden_venue: CRC 2026
+garden_spot: [70, 283]
 date: '2026-01-01'
 venue: Construction Research Congress 2026
 citation: 'Zhao, X., Jebelli, H. (2026). &quot;Open-Vocabulary, Context-Aware Robot Navigation on Construction Sites:

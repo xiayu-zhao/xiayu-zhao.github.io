@@ -5,6 +5,8 @@ collection: publications
 category: books
 garden: [aerial, humans]
 garden_label: 'Humanoid|navigation'
+garden_venue: ASCE book 2026
+garden_spot: [254, 281, 46]
 figure: /images/papers/uav-assisted-humanoid-navigation.jpg
 figure_alt: 'Workflow: a drone scans a simulated site, and the labeled map is turned into a path for a humanoid robot'
 figure_license: © ASCE

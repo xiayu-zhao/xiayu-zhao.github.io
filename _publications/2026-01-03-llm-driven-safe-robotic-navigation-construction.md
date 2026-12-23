@@ -5,6 +5,8 @@ collection: publications
 category: conferences
 garden: ai
 garden_label: 'LLM-driven|navigation'
+garden_venue: i3CE 2025
+garden_spot: [-107, 270]
 figure: /images/papers/llm-terrain-navigation.jpg
 figure_alt: 'Diagram: a 3D site map with labeled terrain, a text instruction, generated robot code, and the planned path'
 figure_license: © ASCE

@@ -4,6 +4,8 @@ collection: publications
 category: books
 garden: humans
 garden_label: 'Humanoid|balancing'
+garden_venue: ASCE book 2026
+garden_spot: [-45, 268]
 figure: /images/papers/humanoid-balancing.jpg
 figure_alt: 'Diagram of humanoid balance control on floors with changing friction and uneven surfaces'
 figure_license: © ASCE
